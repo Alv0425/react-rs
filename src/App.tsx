@@ -1,20 +1,90 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Character Catalog here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
-export function App() {
+import {
+  Link,
+  NavLink,
+  Navigate,
+  Outlet,
+  RouterProvider,
+  createBrowserRouter,
+} from 'react-router-dom';
+
+function Layout() {
   return (
     <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <nav aria-label="Primary navigation">
+        <NavLink to="/characters?page=1">Characters</NavLink>
+        <NavLink to="/about">About</NavLink>
+      </nav>
+      <Outlet />
     </main>
   );
+}
+
+function CharacterCatalog() {
+  return (
+    <section>
+      <h1>Character Catalog</h1>
+      <Outlet />
+    </section>
+  );
+}
+
+function CharacterDetail() {
+  return (
+    <aside aria-label="Character details">
+      <h2>Character details</h2>
+      <Link to="/characters">Close</Link>
+    </aside>
+  );
+}
+
+function About() {
+  return (
+    <section>
+      <h1>About</h1>
+    </section>
+  );
+}
+
+function NotFound() {
+  return (
+    <section>
+      <h1>404 - Page not found</h1>
+      <Link to="/characters">Back to catalog</Link>
+    </section>
+  );
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <Navigate to="/characters?page=1" replace />,
+      },
+      {
+        path: 'characters',
+        element: <CharacterCatalog />,
+        children: [
+          {
+            path: ':id',
+            element: <CharacterDetail />,
+          },
+        ],
+      },
+      {
+        path: 'about',
+        element: <About />,
+      },
+      {
+        path: '*',
+        element: <NotFound />,
+      },
+    ],
+  },
+]);
+
+export function App() {
+  return <RouterProvider router={router} />;
 }
