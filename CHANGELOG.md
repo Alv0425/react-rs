@@ -62,4 +62,12 @@
 - **Options considered:** Trusting a TypeScript assertion versus validating untrusted JSON at runtime; no broader alternatives were discussed.
 - **Decision & justification:** The student chose type guards for response data and an error response type, saying they were thinking “to add typeguards for response data and add response type for errors.”
 - **Concepts explained:** TypeScript types do not validate fetched JSON at runtime; a type guard checks its shape and safely narrows `unknown`.
-- **TODO:** Add focused tests for valid and malformed response objects later, as planned by the student.
+- **TODO:** Fetch-helper tests remain planned.
+
+## 2026-12-18 — Type-guard tests
+
+- **Did:** Added tests for valid and invalid character, paginated response, and API error objects, including malformed nested fields and null values.
+- **Options considered:** Focused tests for the type guards now, with fetch-helper tests as a later step.
+- **Decision & justification:** The student chose to add the type-guard tests now and plans to test fetch helpers later.
+- **Concepts explained:** Guard tests check both accepted response shapes and rejection of malformed data before it is treated as typed.
+- **TODO:** Add fetch-helper tests.
