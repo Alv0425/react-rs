@@ -1,1 +1,65 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-16 — Router choice
+
+- **Did:** Recorded the first routing decision gate; no implementation changes were made.
+- **Options considered:** React Router or TanStack Router. Criteria: nested layouts and Outlet support, params and search params, data-loading model, bundle/learning cost, and compatibility with later state/query choices.
+- **Decision & justification:** Deferred by student — they need time for research and will make the decision tomorrow.
+- **Concepts explained:** The routing library choice is a design decision and must be made before adding routes or router-dependent code.
+- **TODO:** Revisit tomorrow after reading the React Router sections in docs/router.md and, if desired, the TanStack Router documentation; then record the student's choice and one-line justification.
+
+## 2026-12-17 — Router choice resolved
+
+- **Did:** Recorded the student's final choice for React Router; no application implementation changes were made.
+- **Options considered:** React Router or TanStack Router. Criteria: nested layouts and Outlet support, params and search params, data-loading model, bundle/learning cost, and compatibility with later state/query choices.
+- **Decision & justification:** React Router fits the task's nested layouts and URL params, it has good documentation, and seems quite simple for further testing.
+- **Concepts explained:** React Router provides the nested layout and URL navigation APIs used to make routing state shareable and testable.
+- **TODO:** Decide between data and declarative React Router mode before configuring routes.
+
+## 2026-12-17 — React Router mode
+
+- **Did:** Recorded the student's choice of React Router data mode; no application implementation changes were made.
+- **Options considered:** Data mode versus declarative mode. Criteria: app size, where loading and error handling live, testability, and whether route-level fetch APIs fit the component plan.
+- **Decision & justification:** I have already read about data mode and declarative mode. Data mode won't make the app heavier because both modes use the same core, but it allows loaders and moves fetching logic out of components instead of relying on useEffect plus useState in declarative mode. In data mode, fetching starts before the component renders through the outlet, and it handles fetching errors smoothly.
+- **Concepts explained:** Data mode can use loaders and RouterProvider to coordinate route-aware fetching and errors; declarative mode generally fetches inside components.
+- **TODO:** Choose the URL schema for pagination, search, and selected detail before adding routes.
+
+## 2026-12-17 — URL schema
+
+- **Did:** Recorded the student's URL-state design; no application implementation changes were made.
+- **Options considered:** Search params for all catalog state, nested detail routes with query params, or separate path segments for page/search/detail. Criteria: shareable links, back/forward behavior, and matching visible state with the URL.
+- **Decision & justification:** Use a nested route with the character detail ID in a route param and page/search in query params. A query-param schema keeps pagination, search, and detail state shareable and easy to read together.
+- **Concepts explained:** Route params identify the selected character, while search params hold changing list filters and pagination without making them part of the detail resource path.
+- **TODO:** Sketch the route/component plan, then add React Router and the nested layout in one small slice.
+
+## 2026-12-17 — Route and data plan
+
+- **Did:** Recorded the student's route/component plan; no application implementation changes were made.
+- **Options considered:** Route structure and data ownership were compared at a high level, while keeping React Router data mode and the nested detail URL schema.
+- **Decision & justification:** Build a shared layout at `/` with an `Outlet`, a catalog route with query-param pagination/search loading, a nested `/characters/:id` detail loader, `/about`, and `*` 404 handling; then organize loading and errors around those routes.
+- **Concepts explained:** A layout owns persistent navigation, the catalog loader owns list state derived from URL params, and the detail loader owns selected-character fetching inside the nested route.
+- **TODO:** Add React Router as a dependency and implement the first route/layout slice.
+
+## 2026-12-17 — Routed application shell
+
+- **Did:** Added the React Router dependency and implemented the first data-mode route/layout shell with a shared layout, character catalog, nested detail, About, and 404 routes.
+- **Options considered:** This implementation followed the student's recorded nested-detail and query-param decisions; no alternate route structure was substituted.
+- **Decision & justification:** Keep `/` redirecting to `/characters?page=1` and put detail at `/characters/:id`, so the initial catalog always includes the required page parameter.
+- **Concepts explained:** `Outlet` is the insertion point for child routes, `Navigate` handles the default redirect, and the catalog/detail route hierarchy keeps detail nested beside the list.
+- **TODO:** Add API types and route loaders, then make pagination/search/detail behavior URL-driven.
+
+## 2026-12-17 — Unit testing strategy deferred
+
+- **Did:** Recorded the unit testing decision as deferred; no unit test behavior was changed beyond the existing smoke test.
+- **Options considered:** Network-mocked component route tests, loader logic with RTL route rendering, or a small unit suite with mostly E2E. Criteria: coverage thresholds, route/pagination/detail behavior, and network mocking.
+- **Decision & justification:** Deferred by student — revisit after app implementation.
+- **Concepts explained:** Unit tests can isolate route rendering and network-dependent loaders, with E2E reserved for user-visible journeys.
+- **TODO:** Define and implement the unit test scope after the application behavior exists.
+
+## 2026-12-18 — API response validation
+
+- **Did:** Added runtime type guards for character, paginated-character, and API error responses; fetch results are treated as `unknown` until validated, and non-OK responses use the API error guard.
+- **Options considered:** Trusting a TypeScript assertion versus validating untrusted JSON at runtime; no broader alternatives were discussed.
+- **Decision & justification:** The student chose type guards for response data and an error response type, saying they were thinking “to add typeguards for response data and add response type for errors.”
+- **Concepts explained:** TypeScript types do not validate fetched JSON at runtime; a type guard checks its shape and safely narrows `unknown`.
+- **TODO:** Add focused tests for valid and malformed response objects later, as planned by the student.

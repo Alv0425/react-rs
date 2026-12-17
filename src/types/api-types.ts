@@ -44,3 +44,7 @@ export interface ApiQueryParams {
   type?: string;
   gender?: CharacterGender;
 }
+
+export interface ApiErrorResponse {
+  error: string;
+}

@@ -1,9 +1,19 @@
 import type { ApiQueryParams, CharacterInfo, CharactersResponse } from '../types/api-types';
+import { isApiErrorResponse, isCharacterInfo, isCharacterResponse } from '../types/type-guards';
 import { ENDPOINTS } from './api-defaults';
+
+async function handleErrorResponse(response: Response): Promise<never> {
+  const errorBody: unknown = await response.json();
+
+  if (isApiErrorResponse(errorBody)) {
+    throw new Error(errorBody.error);
+  }
+  throw new Error(`Error: ${response.status}`);
+}
 
 export async function fetchCharacters(
   page: number = 1,
-  name: string = '',
+  name: string,
   filters: ApiQueryParams = {},
 ): Promise<CharactersResponse> {
   const params = {
@@ -16,24 +26,26 @@ export async function fetchCharacters(
 
   const response = await fetch(`${ENDPOINTS.character}?${searchParams.toString()}`);
 
-  if (!response.ok) {
-    throw new Error(`Error occurred: ${response.status}`);
-  }
+  if (!response.ok) await handleErrorResponse(response);
 
-  const results: CharactersResponse = await response.json();
+  const results: unknown = await response.json();
+
+  if (!isCharacterResponse(results)) {
+    throw new Error(`Invalid response`);
+  }
   return results;
 }
 
-export async function fetchCharacter(id: string): Promise<CharacterInfo> {
+export async function fetchCharacter(id: number): Promise<CharacterInfo> {
   const response = await fetch(`${ENDPOINTS.character}${id}`);
 
-  if (!response.ok) {
-    if (response.status === 404) {
-      throw new Error(`A character with id "${id}" doesn't exist`);
-    }
-    throw new Error(`Error: ${response.status}`);
+  if (!response.ok) await handleErrorResponse(response);
+
+  const data: unknown = await response.json();
+
+  if (!isCharacterInfo(data)) {
+    throw new Error(`Invalid response`);
   }
 
-  const data: CharacterInfo = await response.json();
   return data;
 }
