@@ -79,3 +79,19 @@
 - **Decision & justification:** The student chose to add fetch-helper tests before moving on to layout work.
 - **Concepts explained:** Mocked fetch responses let the tests verify service behavior without making live network requests; the successful payload tests exercise the real guards.
 - **TODO:** Organize the shared layout next; add route/component tests as those behaviors are implemented.
+
+## 2026-12-18 — Character detail URL shape
+
+- **Did:** Changed the nested character detail route from `/characters/character/:id` to `/characters/:id`.
+- **Options considered:** Keep an explicit `character` segment in the detail path, or use a direct nested `:id` segment under `/characters`; criteria included URL clarity, unnecessary depth, future saved or liked character routes, and route consistency.
+- **Decision & justification:** The student chose `/characters/:id` because it avoids unnecessary depth for the current task and can be applied consistently to a character detail resource.
+- **Concepts explained:** Nested routing can use a parent collection path plus a dynamic child ID; an extra static segment adds hierarchy but is not required if `:id` clearly identifies a character.
+- **TODO:** Preserve catalog page/search parameters when opening and closing details; add route tests as the master-detail behavior is implemented.
+
+## 2026-12-18 — Shared layout preparation
+
+- **Did:** Organized the page and component folders, prepared the shared layout with a header and `Outlet`, added catalog/About navigation and initial header styles, and simplified the nested character detail route to `/characters/:id`.
+- **Options considered:** A shared layout for persistent navigation, and a direct character ID segment versus the deeper `/characters/character/:id` path.
+- **Decision & justification:** The student chose the shared layout composition and `/characters/:id`; the shorter detail path avoids unnecessary URL depth for the current task.
+- **Concepts explained:** The shared layout outlet renders the selected page, while the catalog outlet can render a nested detail view beside the list.
+- **TODO:** The header still needs formatting cleanup (`pnpm format` previously flagged `header.tsx`); preserve page/search parameters when opening or closing details.
