@@ -90,8 +90,16 @@
 
 ## 2026-12-18 — Shared layout preparation
 
-- **Did:** Organized the page and component folders, prepared the shared layout with a header and `Outlet`, added catalog/About navigation and initial header styles, and simplified the nested character detail route to `/characters/:id`.
+- **Did:** Organized the page and component folders, prepared the shared layout with a header and `Outlet`, added catalog/About navigation and initial header styles, simplified the nested character detail route to `/characters/:id`, and fixed the header formatting.
 - **Options considered:** A shared layout for persistent navigation, and a direct character ID segment versus the deeper `/characters/character/:id` path.
 - **Decision & justification:** The student chose the shared layout composition and `/characters/:id`; the shorter detail path avoids unnecessary URL depth for the current task.
 - **Concepts explained:** The shared layout outlet renders the selected page, while the catalog outlet can render a nested detail view beside the list.
-- **TODO:** The header still needs formatting cleanup (`pnpm format` previously flagged `header.tsx`); preserve page/search parameters when opening or closing details.
+- **TODO:** Start the catalog page layout and character card; preserve page/search parameters when opening or closing details.
+
+## 2026-12-18 — Catalog and card plan
+
+- **Did:** Planned the catalog page as a decorative banner/header, search and filter controls, character grid, pagination block, and nested `Outlet` container. Planned a character card showing the character's name, image, and status.
+- **Options considered:** Prepare the visual structure and card first, or implement fetching alongside them.
+- **Decision & justification:** The student chose to prepare the layout first and add fetching afterward.
+- **Concepts explained:** The catalog's nested `Outlet` is where the character detail route can render alongside the catalog content.
+- **TODO:** Implement the catalog layout and character card; finalize which character fields the filter select will use.
