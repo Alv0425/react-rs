@@ -1,0 +1,136 @@
+import { describe, it, expect, vi } from 'vitest';
+import { ENDPOINTS } from './api-defaults';
+import { fetchCharacter, fetchCharacters } from './api-service';
+
+const validCharacterInfo = {
+  id: 45,
+  name: 'name',
+  status: 'Alive',
+  species: 'string',
+  type: 'string',
+  gender: 'Genderless',
+  image: 'string',
+  origin: { name: 'string', url: 'string' },
+  location: {
+    name: 'string',
+    url: 'string',
+  },
+  episode: ['string'],
+  url: 'string',
+  created: 'string',
+};
+
+const validApiInfo = {
+  count: 34,
+  pages: 3,
+  next: 'string',
+  prev: 'string',
+};
+
+const mockCharacterResponse = {
+  info: validApiInfo,
+  results: [validCharacterInfo],
+};
+describe('fetchCharacters', () => {
+  it('returns valid response object', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await mockCharacterResponse,
+    } as Response);
+
+    const result = await fetchCharacters(1, 'gs');
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=1&name=gs`);
+    expect(result).toEqual(mockCharacterResponse);
+  });
+});
+
+describe('fetchCharacters', () => {
+  it('correctly applies name.trim() and joins filters correctly', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await mockCharacterResponse,
+    } as Response);
+
+    await fetchCharacters(2, '  sdfs  ', { status: 'Alive' });
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=2&name=sdfs&status=Alive`);
+  });
+
+  it('Throws error if response.ok === false', async () => {
+    const apiError = { error: 'There is nothing here' };
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 404,
+      json: async () => await apiError,
+    } as Response);
+
+    await expect(fetchCharacters(1, '--')).rejects.toThrow('There is nothing here');
+  });
+});
+
+describe('fetchCharacters', () => {
+  it('Throws default error message if error is not distinguished', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      json: async () => await { sdgf: 'sdg' },
+    } as Response);
+
+    await expect(fetchCharacters(1, 'sdgf')).rejects.toThrow('Error: 500');
+  });
+
+  it('Throws "Invalid response" if type-guard isCharacterResponse returns false', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await { fg: 'dg' },
+    } as Response);
+
+    await expect(fetchCharacters(1, 'gs')).rejects.toThrow('Invalid response');
+  });
+});
+
+describe('fetchCharacter', () => {
+  it('Successfully returning character info by ID', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await validCharacterInfo,
+    } as Response);
+
+    const result = await fetchCharacter(45);
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}45`);
+    expect(result).toEqual(validCharacterInfo);
+  });
+
+  it('throws "Invalid response" if type-guard isCharacterInfo returns false', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await { dhf: 'fdh' },
+    } as Response);
+
+    await expect(fetchCharacter(1)).rejects.toThrow('Invalid response');
+  });
+});
+
+describe('fetchCharacter: errors', () => {
+  it('Throws default error message if error is not distinguished', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      json: async () => await { sdgf: 'sdg' },
+    } as Response);
+
+    await expect(fetchCharacter(1)).rejects.toThrow('Error: 500');
+  });
+
+  it('Throws "Invalid response" if type-guard isCharacterInfo returns false', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
+      ok: true,
+      json: async () => await { fg: 'dg' },
+    } as Response);
+
+    await expect(fetchCharacter(1)).rejects.toThrow('Invalid response');
+  });
+});
