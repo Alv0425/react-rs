@@ -62,7 +62,7 @@
 - **Options considered:** Trusting a TypeScript assertion versus validating untrusted JSON at runtime; no broader alternatives were discussed.
 - **Decision & justification:** The student chose type guards for response data and an error response type, saying they were thinking “to add typeguards for response data and add response type for errors.”
 - **Concepts explained:** TypeScript types do not validate fetched JSON at runtime; a type guard checks its shape and safely narrows `unknown`.
-- **TODO:** Fetch-helper tests remain planned.
+- **TODO:** Focused type-guard tests and fetch-helper tests were added in subsequent steps.
 
 ## 2026-12-18 — Type-guard tests
 
@@ -70,4 +70,12 @@
 - **Options considered:** Focused tests for the type guards now, with fetch-helper tests as a later step.
 - **Decision & justification:** The student chose to add the type-guard tests now and plans to test fetch helpers later.
 - **Concepts explained:** Guard tests check both accepted response shapes and rejection of malformed data before it is treated as typed.
-- **TODO:** Add fetch-helper tests.
+- **TODO:** Add route and component tests after those behaviors are implemented.
+
+## 2026-12-18 — API helper tests
+
+- **Did:** Added tests for both fetch helpers covering valid payloads, query construction, API error messages and fallback errors, and invalid response payloads.
+- **Options considered:** Test the API service functions with mocked fetch responses while using real response guards.
+- **Decision & justification:** The student chose to add fetch-helper tests before moving on to layout work.
+- **Concepts explained:** Mocked fetch responses let the tests verify service behavior without making live network requests; the successful payload tests exercise the real guards.
+- **TODO:** Organize the shared layout next; add route/component tests as those behaviors are implemented.
