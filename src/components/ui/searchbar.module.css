@@ -104,8 +104,8 @@
   display: flex;
   gap: 14px;
   width: 100%;
-  max-width: 1440px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .searchbar__inputWrapper {
@@ -145,9 +145,9 @@
   color: var(--text-grey);
 }
 
-@media screen and (max-width: 650px) {
-  .searchbar {
-    flex-direction: column-reverse;
+@media screen and (max-width: 700px) {
+  .searchbar__form {
+    flex-direction: column;
   }
 }
 

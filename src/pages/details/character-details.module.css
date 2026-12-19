@@ -1,0 +1,34 @@
+.details__container {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 7px;
+  border: #d8e2d9 1px solid;
+}
+
+.details__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.details__label {
+  font-family: 'IBM Plex Mono';
+  color: #2d6b43;
+}
+
+.details__closeLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: #d8e2d9 1px solid;
+  border-radius: 7px;
+  color: #4b6055;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .details__closeLink:hover {
+    border-color: #2d6b43;
+    color: #2d6b43;
+  }
+}
