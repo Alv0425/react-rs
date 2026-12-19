@@ -111,3 +111,35 @@
 - **Decision & justification:** Continue with the previously chosen sequence; the student is now moving from the mock layout to data loading.
 - **Concepts explained:** Reviewed the responsive layout; no new data-loading concepts were covered in this checkpoint.
 - **TODO:** Connect the existing API helpers to route loaders, replace mock results, add loading/error UI, then revisit the deferred unit-test strategy and decide E2E scope.
+
+## 2026-12-19 — Rate-limit search behavior
+
+- **Did:** Confirmed the search form currently makes requests after submit/URL navigation; no debounce or 429 handling was implemented in this discussion.
+- **Options considered:** Keep explicit-submit search or switch to live search with debounced URL updates; weighed request frequency, URL/back-forward behavior, and interaction style.
+- **Decision & justification:** Keep explicit-submit search and use `Retry-After` handling to prevent request spam — “i agree with your points: i will just add retry-after handler to prevent spam”.
+- **Concepts explained:** A debounce only helps when changes trigger requests while typing. `Retry-After` is server guidance for when a client may retry after a rate limit; it does not prevent the original request.
+- **TODO:** Decide whether 429 should show a cooldown/manual retry or schedule a retry, based on the actual response header; add focused tests for the chosen behavior.
+
+## 2026-12-19 — 429 manual retry behavior
+
+- **Did:** Recorded the chosen user-facing behavior for rate-limit responses; no implementation changes were made.
+- **Options considered:** Show a cooldown and block requests, retry once automatically after the indicated wait, or offer a manual retry after the wait; criteria included user control, avoiding request bursts, and implementation complexity.
+- **Decision & justification:** Offer manual retry after the wait because “i think it will be the most safe variant.. and it gives maximum control for users”.
+- **Concepts explained:** The observed 429 response does not include `Retry-After`, so the server has not supplied a retry delay.
+- **TODO:** Decide what the manual retry should do when `Retry-After` is absent, then implement the chosen policy and test both header-present and header-absent responses.
+
+## 2026-12-19 — 429 fallback cooldown
+
+- **Did:** Recorded the fallback policy for 429 responses without `Retry-After`; no implementation changes were made.
+- **Options considered:** Allow immediate manual retry, apply a client cooldown, or show the message without a retry button; weighed user control, repeated-request risk, and an arbitrary wait duration.
+- **Decision & justification:** Use a five-second client cooldown, disable the search bar, and show a countdown because it “will prevent re-trigerring of 429error” and “provide clear countdown for user”.
+- **Concepts explained:** The five-second value is a client fallback only; a server-provided `Retry-After` value supplies the wait when present.
+- **TODO:** Implement the 429 response policy and countdown, then test both `Retry-After` and missing-header cases.
+
+## 2026-12-19 — Cooldown state ownership
+
+- **Did:** Recorded where the 429 cooldown behavior will be encapsulated; no implementation changes were made.
+- **Options considered:** Keep timer state in `SearchBar` or extract a custom hook; weighed reuse, testability, and abstraction overhead.
+- **Decision & justification:** Extract a custom hook to move logic out of the UI component and make it easier to test.
+- **Concepts explained:** A custom hook can encapsulate the cooldown timer/state while the component renders the disabled controls and countdown.
+- **TODO:** Implement the hook and its focused tests, then connect it to the API's 429/`Retry-After` result and the search UI.
