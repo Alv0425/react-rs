@@ -1,0 +1,161 @@
+:root {
+  --catalog-banner-color: #15382d;
+  --catalog-banner-label: #def684;
+  --catalog-banner-text: #ffffff;
+  --card-border-color: #d8e2d9;
+
+  --status-alive-color: #2d6b43;
+  --status-dead-color: #d63d2e;
+  --status-unknown-color: #9e9e9e;
+}
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalog__resultsWrapper {
+  display: flex;
+}
+
+.catalog__searchResults {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.catalog__banner {
+  background-color: #15382d;
+  padding: 23px 32px;
+  border-radius: 14px;
+}
+
+.catalog__bannerLabel {
+  color: var(--catalog-banner-label);
+  font-family: 'IBM Plex Mono';
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.catalog__bannerTitle {
+  color: var(--catalog-banner-text);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.catalog__bannerParagraph {
+  color: var(--catalog-banner-text);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-auto-rows: auto;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+}
+
+.catalog__empty {
+  text-align: center;
+  padding: 48px;
+  color: #8a8d93;
+  font-size: 1.1rem;
+}
+
+.card {
+  display: flex;
+  width: 150px;
+  flex-direction: column;
+  background-color: var(--catalog-banner-text);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--catalog-banner-color);
+  border: 1px solid var(--card-border-color);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  box-sizing: border-box;
+  contain: layout paint;
+}
+
+.card:hover {
+  border-color: var(--catalog-banner-color);
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.card__content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--catalog-banner-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.card__statusBadge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.card__status.Alive {
+  color: var(--status-alive-color);
+}
+.card__status.Dead {
+  color: var(--status-dead-color);
+}
+.card__status.unknown {
+  color: var(--status-unknown-color);
+}
+
+.card__status.Alive .card__statusBadge {
+  background-color: var(--status-alive-color);
+}
+.card__status.Dead .card__statusBadge {
+  background-color: var(--status-dead-color);
+}
+.card__status.unknown .card__statusBadge {
+  background-color: var(--status-unknown-color);
+}
+
+.details {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    width 0.3s ease 0.15s,
+    opacity 0.15s ease 0s;
+}
+
+.details:has(*) {
+  width: 360px;
+  opacity: 1;
+  transition:
+    width 0.3s ease 0s,
+    opacity 0.2s ease 0.3s;
+}
