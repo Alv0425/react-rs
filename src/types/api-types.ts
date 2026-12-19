@@ -36,6 +36,7 @@ export interface CharacterInfo {
 export interface CharactersResponse {
   info: ApiInfo;
   results: CharacterInfo[];
+  error?: string;
 }
 
 export interface ApiQueryParams {

@@ -4,6 +4,7 @@ import { CharactersCatalog } from '../pages/catalog/character-catalog';
 import { CharacterDetail } from '../pages/details/character-details';
 import { About } from '../pages/about-page/about-page';
 import { NotFound } from '../pages/404/not-found';
+import { catalogLoader } from './catalog-loader';
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
       {
         path: 'characters',
         element: <CharactersCatalog />,
+        loader: catalogLoader,
         children: [
           {
             path: ':id',

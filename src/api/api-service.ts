@@ -2,13 +2,16 @@ import type { ApiQueryParams, CharacterInfo, CharactersResponse } from '../types
 import { isApiErrorResponse, isCharacterInfo, isCharacterResponse } from '../types/type-guards';
 import { ENDPOINTS } from './api-defaults';
 
-async function handleErrorResponse(response: Response): Promise<never> {
-  const errorBody: unknown = await response.json();
+async function handleErrorResponse(response: Response): Promise<void> {
+  let errorMessage = `Error: ${response.status}`;
+  try {
+    const errorBody: unknown = await response.json();
+    if (isApiErrorResponse(errorBody) && errorBody.error) {
+      errorMessage = errorBody.error;
+    }
+  } catch {}
 
-  if (isApiErrorResponse(errorBody)) {
-    throw new Error(errorBody.error);
-  }
-  throw new Error(`Error: ${response.status}`);
+  throw new Error(errorMessage);
 }
 
 export async function fetchCharacters(
@@ -26,8 +29,14 @@ export async function fetchCharacters(
 
   const response = await fetch(`${ENDPOINTS.character}?${searchParams.toString()}`);
 
-  if (!response.ok) await handleErrorResponse(response);
+  if (response.status === 404) {
+    return {
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    };
+  }
 
+  if (!response.ok) await handleErrorResponse(response);
   const results: unknown = await response.json();
 
   if (!isCharacterResponse(results)) {

@@ -57,7 +57,7 @@ describe('fetchCharacters', () => {
     expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=2&name=sdfs&status=Alive`);
   });
 
-  it('Throws error if response.ok === false', async () => {
+  it('Returns empty results if response.status === 404', async () => {
     const apiError = { error: 'There is nothing here' };
 
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
@@ -66,7 +66,13 @@ describe('fetchCharacters', () => {
       json: async () => await apiError,
     } as Response);
 
-    await expect(fetchCharacters(1, '--')).rejects.toThrow('There is nothing here');
+    const result = await fetchCharacters(1, 'gs');
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=1&name=gs`);
+    expect(result).toEqual({
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    });
   });
 });
 
