@@ -1,6 +1,11 @@
 @font-face {
   font-family: 'Inter';
-  src: url('./assets/font/Inter-VariableFont_opsz\,wght.ttf');
+  src: url('./assets/font/Inter-VariableFont_opszwght.ttf');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('./assets/font/IBMPlexMono-Medium.ttf');
 }
 
 :root {
@@ -62,8 +67,8 @@ main {
   flex-direction: column;
   gap: 24px;
   margin: 0 auto;
-  padding: 25px 64px;
-  max-width: 834px;
+  padding: 32px;
+  max-width: 900px;
 }
 
 button {
