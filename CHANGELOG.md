@@ -103,3 +103,11 @@
 - **Decision & justification:** The student chose to prepare the layout first and add fetching afterward.
 - **Concepts explained:** The catalog's nested `Outlet` is where the character detail route can render alongside the catalog content.
 - **TODO:** Implement the catalog layout and character card; finalize which character fields the filter select will use.
+
+## 2026-12-19 — Catalog layout checkpoint
+
+- **Did:** Built the catalog's visual shell with mock character data: banner, search and filter controls, responsive cards/grid, pagination, and nested detail panel. API helpers and response guards exist, but route data loading is not connected yet.
+- **Options considered:** Complete the visual layout with mock data first, or build the layout and fetching together (recorded in the previous entry). React Router data mode and loaders were selected earlier.
+- **Decision & justification:** Continue with the previously chosen sequence; the student is now moving from the mock layout to data loading.
+- **Concepts explained:** Reviewed the responsive layout; no new data-loading concepts were covered in this checkpoint.
+- **TODO:** Connect the existing API helpers to route loaders, replace mock results, add loading/error UI, then revisit the deferred unit-test strategy and decide E2E scope.
