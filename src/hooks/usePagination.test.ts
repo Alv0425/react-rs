@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { usePagination } from './usePagination';
 
@@ -49,5 +49,20 @@ describe('usePagination', () => {
     const { result } = renderHook(() => usePagination(10));
 
     expect(result.current?.isLoading).toBe(true);
+  });
+
+  it('updates URL params when calling handlePageChange', () => {
+    const { result } = renderHook(() => usePagination(10));
+
+    act(() => result.current?.handlePageChange(2));
+
+    expect(mockSetSearchParams).toHaveBeenCalledTimes(1);
+
+    const updater = mockSetSearchParams.mock.calls[0][0];
+    const prevParams = new URLSearchParams('name=rick');
+    const updatedParams = updater(prevParams);
+
+    expect(updatedParams.get('page')).toBe('2');
+    expect(updatedParams.get('name')).toBe('rick');
   });
 });
