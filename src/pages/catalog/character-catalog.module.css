@@ -26,6 +26,20 @@
   flex-direction: column;
 }
 
+.catalog__loader {
+  position: sticky;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  z-index: 10;
+  background-color: rgba(245, 247, 242, 0.5);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+}
+
 .catalog__banner {
   background-color: #15382d;
   padding: 23px 32px;
@@ -50,6 +64,7 @@
 }
 
 .catalog__grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   grid-auto-rows: auto;
@@ -139,6 +154,18 @@
 .card__status.unknown .card__statusBadge {
   background-color: var(--status-unknown-color);
 }
+.catalog__searchError {
+  padding: 10px;
+  color: #d63d2e;
+}
+
+.catalog__searchError.error__404 {
+  color: var(--status-alive-color);
+}
+
+.catalog__searchError.error__429 {
+  color: #f59e0b;
+}
 
 .details {
   width: 0;
@@ -179,5 +206,28 @@
   }
   .catalog__grid {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+.spinner {
+  position: absolute;
+  top: calc(30% - 20px);
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 40px;
+  border: 5px solid var(--catalog-banner-color);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }

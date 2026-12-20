@@ -8,16 +8,25 @@ import type { CharactersResponse } from '../../types/api-types';
 
 export function CharactersCatalog() {
   const data = useLoaderData() as CharactersResponse;
-  const totalPages = data.info.pages;
-  const characters = data.results;
+
+  const { results, info, error, errorType, isRateLimited, retryAfter } = data;
+
   return (
     <section className={styles.catalog}>
       <CatalogBanner />
-      <SearchBar />
+      <SearchBar isRateLimited={isRateLimited} retryAfter={retryAfter ?? 5} />
+
       <div className={styles.catalog__resultsWrapper}>
         <div className={styles.catalog__searchResults}>
-          <CatalogGrid characters={characters}></CatalogGrid>
-          <Pagination totalPages={totalPages} />
+          {error && (
+            <div
+              className={`${styles.catalog__searchError}${errorType ? ` ${styles[`error__${errorType}`]}` : ''}`}
+            >
+              {error}
+            </div>
+          )}
+          {!error && <CatalogGrid characters={results}></CatalogGrid>}
+          <Pagination totalPages={info.pages} />
         </div>
         <aside className={styles.details}>
           <Outlet />

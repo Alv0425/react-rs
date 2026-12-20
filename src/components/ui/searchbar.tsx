@@ -1,36 +1,43 @@
-import { useSearchParams } from 'react-router-dom';
 import { Filter } from './filter';
 import styles from './searchbar.module.css';
-import { handleSearchSubmit } from './submitHandler';
+import { useSearchBar } from '../../hooks/useSearchBar';
 
-export function SearchBar() {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const currentName = searchParams.get('name') ?? '';
-  const currentStatus = searchParams.get('status') ?? '';
-  const currentSpecies = searchParams.get('species') ?? '';
+export function SearchBar({
+  isRateLimited,
+  retryAfter,
+}: {
+  isRateLimited: boolean;
+  retryAfter: number;
+}) {
+  const { currentName, currentStatus, currentSpecies, handleSearchSubmit, isCoolDown, timeLeft } =
+    useSearchBar({ isRateLimited, retryAfter });
 
   return (
     <section className={styles.searchbar}>
-      <form
-        className={styles.searchbar__form}
-        onSubmit={(e) => handleSearchSubmit(e, setSearchParams)}
-      >
-        <div className={styles.searchbar__inputWrapper}>
-          <input
-            type="search"
-            name="name"
-            defaultValue={currentName}
-            placeholder="Search by name..."
-            className={styles.searchbar__input}
-            aria-label="Search character"
-          />
-        </div>
-        <div className={styles.searchbar__filters}>
-          <Filter type="Status" value={currentStatus} />
-          <Filter type="Species" value={currentSpecies} />
-        </div>
+      <form className={styles.searchbar__form} onSubmit={handleSearchSubmit}>
+        <fieldset disabled={isCoolDown} className={styles.searchbar__form}>
+          <div className={styles.searchbar__inputWrapper}>
+            <input
+              type="search"
+              name="name"
+              defaultValue={currentName}
+              placeholder="Search by name..."
+              className={styles.searchbar__input}
+              aria-label="Search character"
+            />
+          </div>
+          <div className={styles.searchbar__filters}>
+            <Filter type="Status" value={currentStatus} />
+            <Filter type="Species" value={currentSpecies} />
+          </div>
+        </fieldset>
       </form>
+      {isCoolDown && (
+        <span className={styles.searchbar__cooldown}>
+          <span className={styles.spinner}></span>
+          {` Retry after ${timeLeft}s`}
+        </span>
+      )}
     </section>
   );
 }
