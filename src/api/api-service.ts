@@ -1,4 +1,9 @@
-import type { ApiQueryParams, CharacterInfo, CharactersResponse } from '../types/api-types';
+import type {
+  ApiErrorResponse,
+  ApiQueryParams,
+  CharacterInfo,
+  CharactersResponse,
+} from '../types/api-types';
 import { isCharacterInfo, isCharacterResponse } from '../types/type-guards';
 import { buildCharactersUrl, getEmptyResults, setDelay } from '../utils/api-helpers';
 import { getErrorResponse, isAbortError, parseRetryAfter } from '../utils/error-helpers';
@@ -54,19 +59,23 @@ export async function fetchCharacters(
   return getEmptyResults('Network error, try later');
 }
 
-export async function fetchCharacter(id: number): Promise<CharacterInfo> {
-  const response = await fetch(`${ENDPOINTS.character}${id}`);
+export async function fetchCharacter(id: number): Promise<CharacterInfo | ApiErrorResponse> {
+  try {
+    const response = await fetch(`${ENDPOINTS.character}/${id}`);
 
-  if (!response.ok) {
-    const errorMessage = await getErrorResponse(response);
-    throw new Error(errorMessage);
+    if (!response.ok) {
+      const errorMessage = await getErrorResponse(response);
+      return { error: errorMessage };
+    }
+
+    const data: unknown = await response.json();
+
+    if (!isCharacterInfo(data)) {
+      return { error: 'invalid response' };
+    }
+
+    return data;
+  } catch {
+    return { error: 'Network error' };
   }
-
-  const data: unknown = await response.json();
-
-  if (!isCharacterInfo(data)) {
-    throw new Error(`Invalid response`);
-  }
-
-  return data;
 }

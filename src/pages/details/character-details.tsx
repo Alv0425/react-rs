@@ -1,7 +1,12 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLoaderData, useSearchParams } from 'react-router-dom';
 import styles from './character-details.module.css';
+import { CharacterImage } from '../../components/ui/character-image';
+import { isApiErrorResponse, isCharacterInfo } from '../../types/type-guards';
 
 export function CharacterDetail() {
+  const character = useLoaderData() as unknown;
+  const isError = isApiErrorResponse(character);
+  const isCharacter = isCharacterInfo(character);
   const [searchParams] = useSearchParams();
   const search = searchParams.toString();
   const closeUrl = search ? `/characters?${search}` : '/characters';
@@ -14,6 +19,36 @@ export function CharacterDetail() {
           ✕
         </Link>
       </div>
+      {isError && <div>{character.error}</div>}
+      {isCharacter && (
+        <>
+          <CharacterImage character={character} className={styles.details__image} />
+          <p className={styles.details__id}>{`id: ${character.id}`}</p>
+          <p className={styles.details__name}>{character.name}</p>
+          <p className={`${styles.details__status} ${styles[character.status]}`}>
+            <span className={styles.details__statusBadge}></span>
+            {character.status}
+          </p>
+          <ul className={styles.details__info}>
+            <li className={styles.details__infoItem}>
+              <span className={styles.details__infoLabel}>species: </span>
+              {character.species}
+            </li>
+            <li className={styles.details__infoItem}>
+              <span className={styles.details__infoLabel}>gender: </span>
+              {character.gender}
+            </li>
+            <li className={styles.details__infoItem}>
+              <span className={styles.details__infoLabel}>location: </span>
+              {character.location.name}
+            </li>
+            <li className={styles.details__infoItem}>
+              <span className={styles.details__infoLabel}>origin: </span>
+              {character.origin.name}
+            </li>
+          </ul>
+        </>
+      )}
     </div>
   );
 }

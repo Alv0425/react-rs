@@ -5,6 +5,7 @@ import { CharacterDetail } from '../pages/details/character-details';
 import { About } from '../pages/about-page/about-page';
 import { NotFound } from '../pages/404/not-found';
 import { catalogLoader } from './catalog-loader';
+import { characterLoader } from './details-loader';
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
           {
             path: ':id',
             element: <CharacterDetail />,
+            loader: characterLoader,
           },
         ],
       },

@@ -9,7 +9,6 @@ export function CharacterCard({ character }: { character: CharacterInfo }) {
 
   return (
     <Link to={detailUrl} className={styles.card}>
-      {/* <img src={character.image} alt={character.name} className={styles.card__image} /> */}
       <CharacterImage character={character} className={styles.card__image} />
       <div className={styles.card__content}>
         <p className={styles.card__name}>{character.name}</p>

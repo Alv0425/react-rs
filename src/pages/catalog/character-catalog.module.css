@@ -181,7 +181,7 @@
 .details:has(*) {
   position: sticky;
   top: 16px;
-  width: 360px;
+  width: 300px;
   opacity: 1;
   transition:
     width 0.2s ease 0s,
