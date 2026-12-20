@@ -50,7 +50,9 @@ describe('usePagination', () => {
 
     expect(result.current?.isLoading).toBe(true);
   });
+});
 
+describe('usePagination', () => {
   it('updates URL params when calling handlePageChange', () => {
     const { result } = renderHook(() => usePagination(10));
 
