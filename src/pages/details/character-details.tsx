@@ -19,7 +19,7 @@ export function CharacterDetail() {
           ✕
         </Link>
       </div>
-      {isError && <div>{character.error}</div>}
+      {isError && <div className={styles.details__error}>{character.error}</div>}
       {isCharacter && (
         <>
           <CharacterImage character={character} className={styles.details__image} />

@@ -87,6 +87,11 @@
   font-weight: 400;
 }
 
+.details__error {
+  padding: 20px 10px;
+  color: var(--status-dead-color);
+}
+
 .details__status.Alive {
   color: var(--status-alive-color);
   background-color: #e6f2de;
