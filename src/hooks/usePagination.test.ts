@@ -34,4 +34,12 @@ describe('usePagination', () => {
     expect(result.current?.isLoading).toBe(false);
     expect(result.current?.pageNumbers).toBeDefined();
   });
+
+  it('Reads page from searchParams', () => {
+    mockSearchParams = new URLSearchParams('page=3');
+
+    const { result } = renderHook(() => usePagination(10));
+
+    expect(result.current?.currentPage).toBe(3);
+  });
 });
