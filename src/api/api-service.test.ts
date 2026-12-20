@@ -81,7 +81,7 @@ describe('fetchCharacters', () => {
 });
 
 describe('fetchCharacters', () => {
-  it('Returns empty results if  if error is not distinguished', async () => {
+  it('Returns empty results if error is not distinguished', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: false,
       status: 500,
@@ -117,6 +117,23 @@ describe('fetchCharacters', () => {
     });
   });
 });
+describe('fetchCharacters', () => {
+  it('Returns error response when network request fails (catch block)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Failed to fetch'));
+
+    const result = await fetchCharacters(1, 'sdgf');
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=1&name=sdgf`);
+    expect(result).toEqual({
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+      isRateLimited: false,
+      retryAfter: 5,
+      error: 'Network error, try later',
+      errorType: 'unknown',
+    });
+  });
+}, 15000);
 
 describe('fetchCharacter', () => {
   it('Successfully returning character info by ID', async () => {
@@ -127,37 +144,44 @@ describe('fetchCharacter', () => {
 
     const result = await fetchCharacter(45);
 
-    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}45`);
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}/45`);
     expect(result).toEqual(validCharacterInfo);
   });
 
-  it('throws "Invalid response" if type-guard isCharacterInfo returns false', async () => {
+  it('Returns error response if type-guard isCharacterInfo returns false', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: true,
       json: async () => await { dhf: 'fdh' },
     } as Response);
+    const result = await fetchCharacter(11111);
 
-    await expect(fetchCharacter(1)).rejects.toThrow('Invalid response');
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}/11111`);
+    expect(result).toEqual({ error: 'Invalid response' });
   });
 });
 
 describe('fetchCharacter: errors', () => {
-  it('Throws default error message if error is not distinguished', async () => {
+  it('Returns error response with default error message if error is not distinguished', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: false,
       status: 500,
       json: async () => await { sdgf: 'sdg' },
     } as Response);
 
-    await expect(fetchCharacter(1)).rejects.toThrow('Error: 500');
+    const result = await fetchCharacter(11111);
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}/11111`);
+    expect(result).toEqual({ error: 'Error: 500' });
   });
 
-  it('Throws "Invalid response" if type-guard isCharacterInfo returns false', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
-      ok: true,
-      json: async () => await { fg: 'dg' },
-    } as Response);
+  it('Returns error response when network request fails (catch block)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Failed to fetch'));
 
-    await expect(fetchCharacter(1)).rejects.toThrow('Invalid response');
+    const result = await fetchCharacter(11111);
+
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}/11111`);
+    expect(result).toEqual({
+      error: 'Network error',
+    });
   });
 });

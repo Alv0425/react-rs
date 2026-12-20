@@ -9,7 +9,7 @@ import { buildCharactersUrl, getEmptyResults, setDelay } from '../utils/api-help
 import { getErrorResponse, isAbortError, parseRetryAfter } from '../utils/error-helpers';
 import { ENDPOINTS } from './api-defaults';
 
-const BASE_RETRY_DELAY_MS = 5000;
+const BASE_RETRY_DELAY_MS = 4000;
 
 export async function fetchCharacters(
   page: number = 1,
@@ -71,7 +71,7 @@ export async function fetchCharacter(id: number): Promise<CharacterInfo | ApiErr
     const data: unknown = await response.json();
 
     if (!isCharacterInfo(data)) {
-      return { error: 'invalid response' };
+      return { error: 'Invalid response' };
     }
 
     return data;
