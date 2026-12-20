@@ -143,3 +143,11 @@
 - **Decision & justification:** Extract a custom hook to move logic out of the UI component and make it easier to test.
 - **Concepts explained:** A custom hook can encapsulate the cooldown timer/state while the component renders the disabled controls and countdown.
 - **TODO:** Implement the hook and its focused tests, then connect it to the API's 429/`Retry-After` result and the search UI.
+
+## 2026-12-20 — Character detail data and ID validation
+
+- **Did:** Connected the nested character route to a detail loader, returned either character data or an `{ error }` object from the detail fetch helper, and rendered both outcomes in the detail panel. Added digit-only, positive safe-integer validation for the route ID. The character image has its own loading indicator.
+- **Options considered:** Throw fetch failures for route-level error handling or return an error object for the detail UI to display; validate the route parameter's digit format and its numeric range.
+- **Decision & justification:** Return error objects “so i can display errors for users.” Leading-zero IDs are accepted because “seems its acceptable.”
+- **Concepts explained:** Route parameters arrive as strings; digit syntax and safe-integer checks apply to different representations. Type guards distinguish character data from an API error result.
+- **TODO:** Add a visible state for the detail API request itself (separate from image loading); rerun build/lint after the unused imports were removed; update detail-fetch tests to expect returned error objects when returning to the testing phase.
