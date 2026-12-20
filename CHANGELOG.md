@@ -151,3 +151,11 @@
 - **Decision & justification:** Return error objects “so i can display errors for users.” Leading-zero IDs are accepted because “seems its acceptable.”
 - **Concepts explained:** Route parameters arrive as strings; digit syntax and safe-integer checks apply to different representations. Type guards distinguish character data from an API error result.
 - **TODO:** Add a visible state for the detail API request itself (separate from image loading); rerun build/lint after the unused imports were removed; update detail-fetch tests to expect returned error objects when returning to the testing phase.
+
+## 2026-12-21 — About and not-found page layouts
+
+- **Did:** Updated the About page with author and project information plus external links, including a direct link to `https://rs.school/courses/reactjs`, and added a designed 404 page with a router link back to the catalog. `pnpm build`, `pnpm lint`, and `pnpm format` passed.
+- **Options considered:** No alternative page layouts were discussed during this progress check.
+- **Decision & justification:** Unresolved (not student's call) — the student reported the layout update; its design rationale was not discussed.
+- **Concepts explained:** The 404 page uses router navigation to return to the catalog; the About page presents author and project details.
+- **TODO:** None.

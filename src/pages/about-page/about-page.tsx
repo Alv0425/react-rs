@@ -33,7 +33,7 @@ export function About() {
             It&#39;s a character catalog SPA built with React Router and TypeScript. Data fetched
             from the Rick and Morty API.
           </p>
-          <a className={styles.about__link} href="https://rs.school/">
+          <a className={styles.about__link} href="https://rs.school/courses/reactjs">
             Rolling Scopes School
           </a>
           <a className={styles.about__link} href="https://rickandmortyapi.com/">
