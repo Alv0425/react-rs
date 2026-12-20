@@ -9,7 +9,7 @@ export function SearchBar({
   isRateLimited: boolean;
   retryAfter: number;
 }) {
-  const { currentName, currentStatus, currentSpecies, handleSearchSubmit, isCoolDown, timeLeft } =
+  const { currentSearch, currentStatus, currentSpecies, handleSearchSubmit, isCoolDown, timeLeft } =
     useSearchBar({ isRateLimited, retryAfter });
 
   return (
@@ -19,8 +19,8 @@ export function SearchBar({
           <div className={styles.searchbar__inputWrapper}>
             <input
               type="search"
-              name="name"
-              defaultValue={currentName}
+              name="search"
+              defaultValue={currentSearch}
               placeholder="Search by name..."
               className={styles.searchbar__input}
               aria-label="Search character"

@@ -16,7 +16,7 @@ const searchSubmit = (
   if (isCoolDown) return;
   const formData = new FormData(e.currentTarget);
 
-  const name = formData.get('name');
+  const search = formData.get('search');
   const status = formData.get('status');
   const species = formData.get('species');
 
@@ -24,10 +24,10 @@ const searchSubmit = (
     const nextParams = new URLSearchParams(prev);
     nextParams.set('page', '1');
 
-    if (typeof name === 'string' && name.trim()) {
-      nextParams.set('name', name.trim());
+    if (typeof search === 'string' && search.trim()) {
+      nextParams.set('search', search.trim());
     } else {
-      nextParams.delete('name');
+      nextParams.delete('search');
     }
 
     if (typeof status === 'string' && status.trim()) {
@@ -49,7 +49,7 @@ const searchSubmit = (
 export function useSearchBar({ isRateLimited = false, retryAfter = 5 }: UseSearchBarOptions) {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const currentName = searchParams.get('name') ?? '';
+  const currentSearch = searchParams.get('search') ?? '';
   const currentStatus = searchParams.get('status') ?? '';
   const currentSpecies = searchParams.get('species') ?? '';
 
@@ -65,7 +65,7 @@ export function useSearchBar({ isRateLimited = false, retryAfter = 5 }: UseSearc
     searchSubmit(e, isCoolDown, setSearchParams);
 
   return {
-    currentName,
+    currentSearch,
     currentStatus,
     currentSpecies,
     handleSearchSubmit,
