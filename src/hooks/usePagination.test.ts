@@ -42,4 +42,12 @@ describe('usePagination', () => {
 
     expect(result.current?.currentPage).toBe(3);
   });
+
+  it('Setting isLoading = true when navigation.state === "loading"', () => {
+    mockNavigationState = 'loading';
+
+    const { result } = renderHook(() => usePagination(10));
+
+    expect(result.current?.isLoading).toBe(true);
+  });
 });
