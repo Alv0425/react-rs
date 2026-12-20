@@ -11,6 +11,6 @@ export async function catalogLoader({ request }: LoaderFunctionArgs<CharacterDat
   if (status) filters = { ...filters, status };
   if (species) filters = { ...filters, species };
 
-  const results = await fetchCharacters(page, name, filters);
+  const results = await fetchCharacters(page, name, filters, 2, request.signal);
   return results;
 }

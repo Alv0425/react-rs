@@ -72,28 +72,49 @@ describe('fetchCharacters', () => {
     expect(result).toEqual({
       info: { count: 0, pages: 0, next: null, prev: null },
       results: [],
+      error: 'There is nothing here',
+      errorType: '404',
+      isRateLimited: false,
+      retryAfter: 5,
     });
   });
 });
 
 describe('fetchCharacters', () => {
-  it('Throws default error message if error is not distinguished', async () => {
+  it('Returns empty results if  if error is not distinguished', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: false,
       status: 500,
       json: async () => await { sdgf: 'sdg' },
     } as Response);
-
-    await expect(fetchCharacters(1, 'sdgf')).rejects.toThrow('Error: 500');
+    const result = await fetchCharacters(1, 'sdgf');
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=1&name=sdgf`);
+    expect(result).toEqual({
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+      errorType: '500',
+      error: 'Error: 500',
+      isRateLimited: false,
+      retryAfter: 5,
+    });
   });
 
-  it('Throws "Invalid response" if type-guard isCharacterResponse returns false', async () => {
+  it('Returns empty response if isCharacterResponse returns false', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: true,
       json: async () => await { fg: 'dg' },
     } as Response);
 
-    await expect(fetchCharacters(1, 'gs')).rejects.toThrow('Invalid response');
+    const result = await fetchCharacters(1, 'sdgf');
+    expect(fetch).toHaveBeenCalledWith(`${ENDPOINTS.character}?page=1&name=sdgf`);
+    expect(result).toEqual({
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+      isRateLimited: false,
+      retryAfter: 5,
+      error: 'Invalid response',
+      errorType: 'unknown',
+    });
   });
 });
 

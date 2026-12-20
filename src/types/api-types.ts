@@ -36,7 +36,10 @@ export interface CharacterInfo {
 export interface CharactersResponse {
   info: ApiInfo;
   results: CharacterInfo[];
-  error?: string;
+  error: string;
+  errorType?: string;
+  isRateLimited: boolean;
+  retryAfter?: number;
 }
 
 export interface ApiQueryParams {

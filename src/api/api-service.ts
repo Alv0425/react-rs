@@ -1,54 +1,66 @@
 import type { ApiQueryParams, CharacterInfo, CharactersResponse } from '../types/api-types';
-import { isApiErrorResponse, isCharacterInfo, isCharacterResponse } from '../types/type-guards';
+import { isCharacterInfo, isCharacterResponse } from '../types/type-guards';
+import { buildCharactersUrl, getEmptyResults, setDelay } from '../utils/api-helpers';
+import { getErrorResponse, isAbortError, parseRetryAfter } from '../utils/error-helpers';
 import { ENDPOINTS } from './api-defaults';
 
-async function handleErrorResponse(response: Response): Promise<void> {
-  let errorMessage = `Error: ${response.status}`;
-  try {
-    const errorBody: unknown = await response.json();
-    if (isApiErrorResponse(errorBody) && errorBody.error) {
-      errorMessage = errorBody.error;
-    }
-  } catch {}
-
-  throw new Error(errorMessage);
-}
+const BASE_RETRY_DELAY_MS = 5000;
 
 export async function fetchCharacters(
   page: number = 1,
   name: string,
   filters: ApiQueryParams = {},
+  retries: number = 2,
+  signal?: AbortSignal,
 ): Promise<CharactersResponse> {
-  const params = {
-    page: page.toString(),
-    name: name.trim(),
-    ...filters,
-  };
+  const url = buildCharactersUrl(page, name, filters);
 
-  const searchParams = new URLSearchParams(params);
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const isLastAttempt = attempt === retries;
+    try {
+      const response = signal ? await fetch(url, { signal }) : await fetch(url);
 
-  const response = await fetch(`${ENDPOINTS.character}?${searchParams.toString()}`);
+      if (response.status === 429) {
+        const delay = parseRetryAfter(response);
+        if (isLastAttempt)
+          return getEmptyResults('Too many requests, try later', true, `${response.status}`, delay);
+        await setDelay(delay * 1000 * (attempt + 1));
+        continue;
+      }
 
-  if (response.status === 404) {
-    return {
-      info: { count: 0, pages: 0, next: null, prev: null },
-      results: [],
-    };
+      if (!response.ok) {
+        const errorMessage = await getErrorResponse(response);
+        return getEmptyResults(errorMessage, false, `${response.status ?? 'unknown'}`);
+      }
+
+      const results: unknown = await response.json();
+
+      if (!isCharacterResponse(results)) {
+        return getEmptyResults('Invalid response', false);
+      }
+      return results;
+    } catch (error) {
+      if (isAbortError(error)) {
+        return getEmptyResults('Request aborted');
+      }
+
+      if (isLastAttempt) {
+        return getEmptyResults('Network error, try later');
+      }
+
+      await setDelay(BASE_RETRY_DELAY_MS * (attempt + 1));
+    }
   }
-
-  if (!response.ok) await handleErrorResponse(response);
-  const results: unknown = await response.json();
-
-  if (!isCharacterResponse(results)) {
-    throw new Error(`Invalid response`);
-  }
-  return results;
+  return getEmptyResults('Network error, try later');
 }
 
 export async function fetchCharacter(id: number): Promise<CharacterInfo> {
   const response = await fetch(`${ENDPOINTS.character}${id}`);
 
-  if (!response.ok) await handleErrorResponse(response);
+  if (!response.ok) {
+    const errorMessage = await getErrorResponse(response);
+    throw new Error(errorMessage);
+  }
 
   const data: unknown = await response.json();
 
