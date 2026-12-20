@@ -1,0 +1,66 @@
+.about__banner {
+  background-color: #15382d;
+  padding: 23px 32px;
+  border-radius: 14px;
+}
+
+.about__bannerLabel {
+  color: var(--catalog-banner-label);
+  font-family: 'IBM Plex Mono';
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.about__bannerTitle {
+  color: var(--catalog-banner-text);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.about__bannerParagraph {
+  color: var(--catalog-banner-text);
+}
+
+.about__infoWrapper {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: stretch;
+}
+
+.about__section {
+  background-color: #ffffff;
+  min-width: 220px;
+  padding: 23px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 14px;
+  border: #d8e2d9 1px solid;
+  flex: 1;
+}
+
+.about__label {
+  color: #2d6b43;
+  font-family: 'IBM Plex Mono';
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.about__title {
+  color: #15382d;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.about__paragraph {
+  color: #4b6055;
+  padding: 0;
+}
+
+.about__link {
+  color: #2d6b43;
+  font-weight: 700;
+  font-size: 12px;
+  margin-top: auto;
+}
