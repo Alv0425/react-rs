@@ -47,6 +47,7 @@
 }
 
 .catalog__banner {
+  position: relative;
   background-color: #15382d;
   padding: 23px 32px;
   border-radius: 14px;
@@ -69,6 +70,12 @@
   color: var(--catalog-banner-text);
 }
 
+.catalog__bannerBackground {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  height: 70%;
+}
 .catalog__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -191,6 +198,12 @@
   transition:
     width 0.2s ease 0s,
     opacity 0.2s ease 0.3s;
+}
+
+@media screen and (max-width: 790px) {
+  .catalog__bannerBackground {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 650px) {

@@ -162,8 +162,8 @@
 
 ## 2026-12-21 — SVG icon approach
 
-- **Did:** Chose an SVG-to-React-component workflow using `vite-plugin-svgr`; no icon code or dependencies were added.
+- **Did:** Added `vite-plugin-svgr`, registered it with Vite, added its client types, and imported `portal.svg` and the catalog background SVG as React components. The header styles the portal icon's stroke. `pnpm build` and `pnpm lint` passed; `pnpm format` reports six files needing formatting.
 - **Options considered:** Handwritten SVG components in TSX, SVGR-imported SVG files, or a sprite referenced with `<use>`; weighed keeping SVG markup in separate assets, reuse, stroke styling, and build path handling.
 - **Decision & justification:** Use SVGR-imported React components because “i dont have svg sprite yet and prefer using first option”; the student also wants to control stroke colors in buttons.
 - **Concepts explained:** SVGR imports a separate SVG asset as a React component; `<use>` references a symbol in a sprite and is a different technique. CSS/props can control stroke only when the SVG paths expose a controllable stroke.
-- **TODO:** Add the plugin and Vite configuration before importing the first SVG; confirm the first icon's stroke can be styled and verify its production build path.
+- **TODO:** Format the six reported files; visually confirm the icon and hover stroke in the browser. Unit/E2E tests remain deferred until the student moves to the testing phase.
