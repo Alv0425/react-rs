@@ -16,7 +16,7 @@ export function About() {
           <h2 className={styles.about__title}>About the author</h2>
           <p className={styles.about__paragraph}>
             Hi! I&#39;m Alena. I started this course a few years ago. Hopefully I make it all the
-            way through this time! xD
+            way through this time!
           </p>
           <a className={styles.about__link} href="https://github.com/Alv0425">
             My github is there
