@@ -14,7 +14,9 @@
   align-items: center;
 }
 .details__label {
-  font-family: 'IBM Plex Mono';
+  font-family:
+    'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
   color: #2d6b43;
 }
 
@@ -38,7 +40,9 @@
 }
 
 .details__id {
-  font-family: 'IBM Plex Mono';
+  font-family:
+    'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
   color: #2d6b43;
   font-size: 10px;
 }

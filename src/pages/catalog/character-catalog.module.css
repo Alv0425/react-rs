@@ -53,7 +53,9 @@
 
 .catalog__bannerLabel {
   color: var(--catalog-banner-label);
-  font-family: 'IBM Plex Mono';
+  font-family:
+    'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
   letter-spacing: 0.1em;
   font-size: 11px;
 }
