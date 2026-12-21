@@ -1,0 +1,29 @@
+.pagination {
+  display: flex;
+  gap: 5px;
+  font-size: 12px;
+}
+.pagination__label {
+  font-weight: 700;
+}
+
+.pagination__button {
+  min-width: 34px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 7px;
+  background-color: #fff;
+  color: #14291f;
+}
+
+.pagination__button.active {
+  background-color: #15382d;
+  color: #fff;
+}
+
+.pagination__button:first-of-type {
+  margin-left: auto;
+}
