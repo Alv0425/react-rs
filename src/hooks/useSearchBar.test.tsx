@@ -4,9 +4,11 @@ import { useSearchBar } from './useSearchBar';
 import { MemoryRouter } from 'react-router-dom';
 
 const createWrapper = (initialEntries = ['/']) => {
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <MemoryRouter initialEntries={initialEntries}>{children}</MemoryRouter>
   );
+  Wrapper.displayName = 'TestWrapper';
+  return Wrapper;
 };
 
 describe('Reading URL parameters', () => {
