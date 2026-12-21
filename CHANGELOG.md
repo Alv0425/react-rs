@@ -191,3 +191,11 @@
 - **Decision & justification:** Continue with the previously recorded hybrid and inline approach because the student chose it so “the core tests won't depend on delays from the live api that occur when rate limits are exceeded.”
 - **Concepts explained:** Playwright route interception supplies stable responses for core journeys; locator assertions auto-wait; checking external-link `href` values verifies destinations without navigating away.
 - **TODO:** Replace the fixed wait and ineffective CSS-module selector in the live API smoke test; revisit the deferred unit-testing strategy.
+
+## 2026-12-21 — GitHub Pages setup
+
+- **Did:** Diagnosed the deployment failure at `actions/configure-pages@v5`; no workflow changes were made. The tagged `useSearchBar.test.tsx` passed all 6 tests.
+- **Options considered:** Enable Pages manually in repository settings, or automate enablement with `enablement: true` and a PAT/GitHub App token with Pages write/admin permissions. Criteria: one-time repository setup versus automation and additional secret permissions.
+- **Decision & justification:** Enable Pages manually because “i want just try this way”.
+- **Concepts explained:** `configure-pages` returns 404 when the repository has no Pages site; its automatic enablement requires a privileged token, and the failure is separate from the unit test.
+- **TODO:** Enable Pages in repository settings with GitHub Actions as the source, then rerun the Pages deployment workflow.
