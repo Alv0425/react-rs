@@ -166,7 +166,7 @@
 - **Options considered:** Handwritten SVG components in TSX, SVGR-imported SVG files, or a sprite referenced with `<use>`; weighed keeping SVG markup in separate assets, reuse, stroke styling, and build path handling.
 - **Decision & justification:** Use SVGR-imported React components because “i dont have svg sprite yet and prefer using first option”; the student also wants to control stroke colors in buttons.
 - **Concepts explained:** SVGR imports a separate SVG asset as a React component; `<use>` references a symbol in a sprite and is a different technique. CSS/props can control stroke only when the SVG paths expose a controllable stroke.
-- **TODO:** Format the six reported files; visually confirm the icon and hover stroke in the browser. Unit/E2E tests remain deferred until the student moves to the testing phase.
+- **TODO:** Format the six reported files; visually confirm the icon and hover stroke in the browser. Unit tests remain deferred; E2E coverage is tracked in the later Playwright entry.
 
 ## 2026-12-21 — E2E API mocking strategy
 
@@ -174,7 +174,7 @@
 - **Options considered:** Mock core journeys and retain one live API smoke test, mock every E2E API request, or keep all E2E requests live. Criteria: deterministic user journeys, real-service coverage, and fixture maintenance. Reading: Playwright network mocking docs and `docs/TASK.md` Feature 9.
 - **Decision & justification:** Use a hybrid strategy because “the core tests won't depend on delays from the live api that occur when rate limits are exceeded.”
 - **Concepts explained:** Playwright can intercept matching requests and provide controlled responses, so journey tests can use known data while a separate smoke test still contacts the service.
-- **TODO:** Student to implement the interception in the core journey tests and keep a separate live API smoke test; decide whether mock handlers belong inline or in a helper.
+- **TODO:** Completed in the Playwright E2E coverage entry below: core journey mocks and a separate live API smoke test are present.
 
 ## 2026-12-21 — E2E mock organization
 
@@ -182,4 +182,12 @@
 - **Options considered:** Keep handlers inline in relevant tests or move them into a shared helper. Criteria: repetition, test-data visibility, and helper complexity. Reading: Playwright network mocking docs.
 - **Decision & justification:** Keep handlers inline for now “to provide better readability of tests.”
 - **Concepts explained:** Inline route handlers make each test's intercepted request and response visible beside its assertions; a shared helper can reduce repetition but adds indirection.
-- **TODO:** Implement the first inline route handler in a mocked catalog journey, then add a separate live API smoke test.
+- **TODO:** Completed in the Playwright E2E coverage entry below: inline handlers are used in mocked journeys.
+
+## 2026-12-21 — Playwright E2E coverage
+
+- **Did:** Added E2E coverage for search, pagination (URL, boundary controls, and displayed results), character detail open/close and content, unknown-route 404 and return navigation, About navigation, and the author/course links. Core API-dependent journeys use mocked responses; a separate live API smoke test remains. The full suite passed: `pnpm exec playwright test e2e --reporter=list --workers=1 --retries=0` (8 tests).
+- **Options considered:** The task-required user journeys in `docs/TASK.md` Feature 9; hybrid network mocking versus live requests for all journeys; inline mock handlers versus a shared helper. Criteria included deterministic core journeys, a live-service signal, and test readability.
+- **Decision & justification:** Continue with the previously recorded hybrid and inline approach because the student chose it so “the core tests won't depend on delays from the live api that occur when rate limits are exceeded.”
+- **Concepts explained:** Playwright route interception supplies stable responses for core journeys; locator assertions auto-wait; checking external-link `href` values verifies destinations without navigating away.
+- **TODO:** Replace the fixed wait and ineffective CSS-module selector in the live API smoke test; revisit the deferred unit-testing strategy.

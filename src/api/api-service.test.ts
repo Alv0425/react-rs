@@ -117,9 +117,10 @@ describe('fetchCharacters', () => {
     });
   });
 });
+
 describe('fetchCharacters', () => {
   it('Returns error response when network request fails (catch block)', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Failed to fetch'));
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Failed to fetch'));
 
     const result = await fetchCharacters(1, 'sdgf');
 
