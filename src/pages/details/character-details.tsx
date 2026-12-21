@@ -3,7 +3,7 @@ import styles from './character-details.module.css';
 import { CharacterImage } from '../../components/ui/character-image';
 import { isApiErrorResponse, isCharacterInfo } from '../../types/type-guards';
 
-export function CharacterDetail() {
+export function CharacterDetails() {
   const character = useLoaderData() as unknown;
   const isError = isApiErrorResponse(character);
   const isCharacter = isCharacterInfo(character);
