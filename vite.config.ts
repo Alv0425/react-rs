@@ -19,14 +19,6 @@ import svgr from 'vite-plugin-svgr';
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: {
-    proxy: {
-      '/api': {
-        target: 'https://rickandmortyapi.com',
-        changeOrigin: true,
-      },
-    },
-  },
   plugins: [react(), svgr()],
   test: {
     globals: true,

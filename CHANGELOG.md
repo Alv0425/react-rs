@@ -167,3 +167,19 @@
 - **Decision & justification:** Use SVGR-imported React components because “i dont have svg sprite yet and prefer using first option”; the student also wants to control stroke colors in buttons.
 - **Concepts explained:** SVGR imports a separate SVG asset as a React component; `<use>` references a symbol in a sprite and is a different technique. CSS/props can control stroke only when the SVG paths expose a controllable stroke.
 - **TODO:** Format the six reported files; visually confirm the icon and hover stroke in the browser. Unit/E2E tests remain deferred until the student moves to the testing phase.
+
+## 2026-12-21 — E2E API mocking strategy
+
+- **Did:** Recorded the E2E network strategy; no test files were changed.
+- **Options considered:** Mock core journeys and retain one live API smoke test, mock every E2E API request, or keep all E2E requests live. Criteria: deterministic user journeys, real-service coverage, and fixture maintenance. Reading: Playwright network mocking docs and `docs/TASK.md` Feature 9.
+- **Decision & justification:** Use a hybrid strategy because “the core tests won't depend on delays from the live api that occur when rate limits are exceeded.”
+- **Concepts explained:** Playwright can intercept matching requests and provide controlled responses, so journey tests can use known data while a separate smoke test still contacts the service.
+- **TODO:** Student to implement the interception in the core journey tests and keep a separate live API smoke test; decide whether mock handlers belong inline or in a helper.
+
+## 2026-12-21 — E2E mock organization
+
+- **Did:** Recorded the choice to keep mock handlers inline; no test files were changed.
+- **Options considered:** Keep handlers inline in relevant tests or move them into a shared helper. Criteria: repetition, test-data visibility, and helper complexity. Reading: Playwright network mocking docs.
+- **Decision & justification:** Keep handlers inline for now “to provide better readability of tests.”
+- **Concepts explained:** Inline route handlers make each test's intercepted request and response visible beside its assertions; a shared helper can reduce repetition but adds indirection.
+- **TODO:** Implement the first inline route handler in a mocked catalog journey, then add a separate live API smoke test.

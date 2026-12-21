@@ -12,7 +12,7 @@ export function CharacterDetail() {
   const closeUrl = search ? `/characters?${search}` : '/characters';
 
   return (
-    <div aria-label="Character details" className={styles.details__container}>
+    <div data-testid="character-details" aria-label="details" className={styles.details__container}>
       <div className={styles.details__header}>
         <h2 className={styles.details__label}>Character details</h2>
         <Link to={closeUrl} className={styles.details__closeLink}>
