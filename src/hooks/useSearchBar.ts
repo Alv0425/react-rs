@@ -1,51 +1,27 @@
-import { useSearchParams, type SetURLSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useCooldown } from './useCooldown';
 import { useEffect } from 'react';
+import { searchSubmit } from '../utils/searchSubmit';
 
 interface UseSearchBarOptions {
   isRateLimited?: boolean;
   retryAfter?: number;
 }
 
-const searchSubmit = (
-  e: React.SubmitEvent<HTMLFormElement>,
-  isCoolDown: boolean,
-  setSearchParams: SetURLSearchParams,
-) => {
-  e.preventDefault();
-  if (isCoolDown) return;
-  const formData = new FormData(e.currentTarget);
-
-  const search = formData.get('search');
-  const status = formData.get('status');
-  const species = formData.get('species');
-
-  setSearchParams((prev) => {
-    const nextParams = new URLSearchParams(prev);
-    nextParams.set('page', '1');
-
-    if (typeof search === 'string' && search.trim()) {
-      nextParams.set('search', search.trim());
-    } else {
-      nextParams.delete('search');
-    }
-
-    if (typeof status === 'string' && status.trim()) {
-      nextParams.set('status', status.trim());
-    } else {
-      nextParams.delete('status');
-    }
-
-    if (typeof species === 'string' && species.trim()) {
-      nextParams.set('species', species.trim());
-    } else {
-      nextParams.delete('species');
-    }
-
-    return nextParams;
-  });
-};
-
+/**
+ * custom hook for managing search bar inputs, URL query parameters,
+ * and rate-limiting cooldown timer
+ *
+ * @param options -  isRateLimited state and retryAfter delay (for cooldown)
+ * @returns object containing:
+ * - `currentSearch`: active 'search' parameter from URL search params
+ * - `currentStatus`: active 'status' parameter from URL search params
+ * - `currentSpecies`: active 'species' parameter from URL search params
+ * - `handleSearchSubmit`: form submission handler
+ * - `isCoolDown`: true if cooldown is active
+ * - `timeLeft`: cooldown time left
+ *
+ */
 export function useSearchBar({ isRateLimited = false, retryAfter = 5 }: UseSearchBarOptions) {
   const [searchParams, setSearchParams] = useSearchParams();
 
