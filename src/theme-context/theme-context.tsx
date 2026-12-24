@@ -5,7 +5,7 @@ import { isTheme } from '../types/type-guards';
 
 const LOCALSTORAGE_THEME_KEY = 'alv_0425_mini_shop_theme';
 
-const ThemeContext = createContext<IThemeContext | null>(null);
+export const ThemeContext = createContext<IThemeContext | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useLocalStorage(LOCALSTORAGE_THEME_KEY, 'light', isTheme);
@@ -18,5 +18,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [theme, setTheme],
   );
 
-  return <ThemeContext value={cachedTheme}>{children}</ThemeContext>;
+  return (
+    <ThemeContext value={cachedTheme}>
+      <div data-theme={theme} className="app__wrapper">
+        {children}
+      </div>
+    </ThemeContext>
+  );
 }
