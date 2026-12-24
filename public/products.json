@@ -4,69 +4,69 @@
     "title": "Coastal Mug",
     "description": "Glazed stoneware ceramic.",
     "price": 35.2,
-    "img": "/images/1.webp"
+    "imgURL": "/images/1.webp"
   },
   {
     "id": 2,
     "title": "Sand Bowl",
     "description": "Glazed ceramic.",
     "price": 42.0,
-    "img": "/images/2.webp"
+    "imgURL": "/images/2.webp"
   },
   {
     "id": 3,
     "title": "Rustic Mug",
     "description": "Handmade stoneware ceramic.",
     "price": 35.5,
-    "img": "/images/3.webp"
+    "imgURL": "/images/3.webp"
   },
   {
     "id": 4,
     "title": "Nebula Plate",
     "description": "Glazed ceramic.",
     "price": 24.0,
-    "img": "/images/4.webp"
+    "imgURL": "/images/4.webp"
   },
   {
     "id": 5,
     "title": "Linen Journal",
     "description": "Linen-bound notebook.",
     "price": 15.2,
-    "img": "/images/5.webp"
+    "imgURL": "/images/5.webp"
   },
   {
     "id": 6,
     "title": "Concrete Candle",
     "description": "Concrete, sandalwood & vanilla.",
     "price": 21.0,
-    "img": "/images/6.webp"
+    "imgURL": "/images/6.webp"
   },
   {
     "id": 7,
     "title": "Sage Mug",
     "description": "Ceramic.",
     "price": 25.0,
-    "img": "/images/7.webp"
+    "imgURL": "/images/7.webp"
   },
   {
     "id": 8,
     "title": "Amber Candle",
     "description": "Amber glass, jasmine & white musk.",
     "price": 17.0,
-    "img": "/images/8.webp"
+    "imgURL": "/images/8.webp"
   },
   {
     "id": 9,
     "title": "Patterned Candle",
     "description": "Ceramic, amber & patchouli.",
     "price": 15.0,
-    "img": "/images/9.webp"
+    "imgURL": "/images/9.webp"
   },
   {
     "id": 10,
     "title": "Speckled Pitcher",
     "description": "Glazed ceramic.",
     "price": 38.5,
-    "img": "/images/10.webp"
+    "imgURL": "/images/10.webp"
   }
 ]
