@@ -63,3 +63,11 @@
 - **Decision & justification:** Use `imgURL` — the student said it is more explicit and clear.
 - **Concepts explained:** Object property names must match exactly when reading product data.
 - **TODO:** Change the first product's remaining `img` property to `imgURL`, then validate the fixture and image paths.
+
+## 2026-12-24 — Add theme styling and SVG icons
+
+- **Did:** Added theme colors selected by the `data-theme` attribute, applied from a wrapper inside the theme provider, and used the SVGR plugin to render the theme icons as components.
+- **Options considered:** Use SVGR, build SVG sprites, or include SVG markup directly in components.
+- **Decision & justification:** Use SVGR so the icon `stroke` can be styled to change its color, without building sprites or pasting SVG markup into components. Apply the theme attribute through the provider wrapper so the declared theme colors can style the app.
+- **Concepts explained:** SVG components expose SVG attributes such as `stroke`; a `data-theme` attribute can select CSS theme variables.
+- **TODO:** Add focused tests for theme switching and persistence.
