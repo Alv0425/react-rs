@@ -71,3 +71,43 @@
 - **Decision & justification:** Use SVGR so the icon `stroke` can be styled to change its color, without building sprites or pasting SVG markup into components. Apply the theme attribute through the provider wrapper so the declared theme colors can style the app.
 - **Concepts explained:** SVG components expose SVG attributes such as `stroke`; a `data-theme` attribute can select CSS theme variables.
 - **TODO:** Add focused tests for theme switching and persistence.
+
+## 2026-12-24 — Sketch the Zustand store contract
+
+- **Did:** Chose to finalize the Zustand store contract next; no store code was added.
+- **Options considered:** Continue with the store contract or add theme and persistence tests first, considering which unfinished feature to unblock and what can be verified independently. Reviewed `docs/state-management.md` → Zustand TypeScript / Updating State and `docs/context-api.md`.
+- **Decision & justification:** Proceed with the store contract — “store will consist of 2 dictionaries: products and cart. As for actions i will have 1 action for products: setProducts for instance. And few actions for cart: add item, remove item, clear cart. Additionally i will need selectors for total price and total count.”
+- **Concepts explained:** Totals and item count are derived selectors; they need not be stored as duplicate state.
+- **TODO:** Implement the store using the decided dictionary shapes and existing product interface, then add focused tests.
+
+## 2026-12-24 — Refine cart actions
+
+- **Did:** Refined the planned cart actions; no store code was added.
+- **Options considered:** Keep separate add/remove actions or use `setQuantity` for quantity changes, considering how the actions map to adding an item and changing its quantity.
+- **Decision & justification:** Use three cart actions: `addItem` to add an item, `setQuantity` to change its quantity, and `clearCart` to empty the cart.
+- **Concepts explained:** A `setQuantity` action can represent changing an item's quantity directly.
+- **TODO:** Implement the cart actions using the decided quantity rules and dictionary shapes.
+
+## 2026-12-24 — Define quantity boundary behavior
+
+- **Did:** Decided how `setQuantity` handles non-positive and invalid quantity values; no store code was added.
+- **Options considered:** Remove an item for a quantity at or below zero, and leave state unchanged for an invalid quantity.
+- **Decision & justification:** Remove the item when quantity is `<= 0`; do not change state when the quantity is invalid.
+- **Concepts explained:** Quantity validation should happen before updating cart state.
+- **TODO:** Implement and test the quantity boundary behavior in the store.
+
+## 2026-12-24 — Define invalid quantity values
+
+- **Did:** Defined invalid values for `setQuantity` and their precedence over the non-positive quantity rule; no store code was added.
+- **Options considered:** Treat only NaN and infinities as invalid, or also treat fractional values as invalid; decide which rule takes priority when a value is both non-finite and `<= 0`.
+- **Decision & justification:** Treat NaN, infinities, and non-integer values as invalid; invalid values leave state unchanged, taking priority over the `<= 0` removal rule. The student said, “I think it will keep quantity strictly valid.”
+- **Concepts explained:** Validate quantity before applying the remove-on-nonpositive behavior.
+- **TODO:** Use the existing product interface when implementing the store.
+
+## 2026-12-24 — Specify keyed dictionary shapes
+
+- **Did:** Specified the products and cart dictionary types; no store code was added.
+- **Options considered:** Build on the earlier choices of an ID-keyed product record and an ID-plus-quantity cart, rather than using arrays for those collections.
+- **Decision & justification:** Use `Record<string, IProductInfo>` for products, keyed by product ID, and `Record<string, number>` for the cart, mapping product IDs to quantities. This builds on the earlier rationale that keyed products simplify lookup and ID-plus-quantity keeps cart data compact.
+- **Concepts explained:** JavaScript object keys are strings, so product IDs are represented as string keys in these `Record` types.
+- **TODO:** Implement the store using the existing `IProductInfo` fields.
