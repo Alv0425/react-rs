@@ -47,3 +47,19 @@
 - **Decision & justification:** Proposed fields are `id`, `title`, `description`, `price`, and `img`, matching the planned product card (image, short name, description, price, and add-to-cart controls). The `img` name is provisional; the naming decision is deferred until the model is implemented.
 - **Concepts explained:** The ellipsis in the sketch is placeholder notation, not valid JSON syntax.
 - **TODO:** Revisit the image field name, then define the TypeScript `Product` type and local JSON fixture.
+
+## 2026-12-24 — Finalize image field and theme persistence
+
+- **Did:** Resolved the provisional product image field name and implemented the theme provider with localStorage persistence, a runtime theme guard, and a memoized context value.
+- **Options considered:** Keep `img` or rename it to `imageUrl`; persist the theme in localStorage or reset it to a default on reload.
+- **Decision & justification:** Rename the field to `imageUrl` and persist the theme — “I want to save my preferred theme in localStorage, so I need some infrastructure for type narrowing now. I’ll need type guards for fetched data later, too.”
+- **Concepts explained:** TypeScript types do not validate runtime JSON; type guards can narrow parsed values before the app uses them.
+- **TODO:** Add focused tests for theme validation/persistence and mount the provider in the app before adding the header toggle.
+
+## 2026-12-24 — Refine product image field name
+
+- **Did:** Updated the Product model and most fixture entries to use `imgURL`.
+- **Options considered:** Keep the previously selected `imageUrl` or use `imgURL`, considering clarity and consistent naming between the TypeScript model and JSON.
+- **Decision & justification:** Use `imgURL` — the student said it is more explicit and clear.
+- **Concepts explained:** Object property names must match exactly when reading product data.
+- **TODO:** Change the first product's remaining `img` property to `imgURL`, then validate the fixture and image paths.
