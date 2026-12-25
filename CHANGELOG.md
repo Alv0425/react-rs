@@ -118,12 +118,12 @@
 - **Options considered:** Validate in Zustand persist's merge option or use custom localStorage synchronization; discard the whole invalid cart or keep valid entries and remove invalid ones. Considered setup complexity, rehydration timing, and preserving valid entries. Reviewed `docs/state-management.md` → Zustand resources and the persistence middleware docs.
 - **Decision & justification:** Use the persist merge option and keep valid entries while dropping invalid ones — “this way it will remove invalid records only.”
 - **Concepts explained:** A whole-cart type guard only accepts or rejects the entire cart; retaining valid entries requires checking entries individually while rebuilding the cart.
-- **TODO:** Add focused tests for mixed valid/invalid persisted entries.
+- **TODO:** Add a persisted-store rehydration test.
 
 ## 2026-12-25 — Choose cart persistence tests
 
-- **Did:** Chose to test both the cart sanitizer and persisted-store rehydration; tests are not implemented yet.
+- **Did:** Chose to test both the cart sanitizer and persisted-store rehydration; added sanitizer unit tests.
 - **Options considered:** Test the sanitizer alone, persisted rehydration alone, or both. Weighed focused filtering coverage against verifying the Zustand persistence integration. Reviewed `docs/README.md` → Vitest/RTL and `docs/state-management.md` → Zustand Testing.
 - **Decision & justification:** Test both — “it will allow test more cases faster.. (both integration and sanitizer)”
 - **Concepts explained:** Unit tests isolate sanitization; an integration test verifies that the persist merge uses it during rehydration.
-- **TODO:** Add sanitizer and rehydration tests.
+- **TODO:** Add the persisted-store rehydration test.
