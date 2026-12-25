@@ -69,3 +69,7 @@ export function sanitizeCart(value: unknown) {
 
   return sanitizedCart;
 }
+
+export function hasCartProp(value: unknown): value is { cart: unknown } {
+  return typeof value === 'object' && value !== null && !Array.isArray(value) && 'cart' in value;
+}
