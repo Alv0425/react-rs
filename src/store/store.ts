@@ -17,7 +17,7 @@ const STORAGE_CART_KEY = 'state_management_key_Alv0425';
 const emptyProducts = {} as ProductsDict;
 const emptyCart = {} as CartDict;
 
-export const MiniShopStore = create<MiniShopStoreType>()(
+export const useMiniShopStore = create<MiniShopStoreType>()(
   persist(
     (set) => ({
       products: emptyProducts,
@@ -73,3 +73,8 @@ export const selectTotalPrice = (state: MiniShopStoreType): number =>
     const product = state.products[id];
     return product ? sum + product.price * quantity : sum;
   }, 0);
+
+export const useItemQuantity = (productId: number): number =>
+  useMiniShopStore((state) => state.cart[productId] ?? 0);
+
+export const useProducts = (): ProductsDict => useMiniShopStore((state) => state.products);
