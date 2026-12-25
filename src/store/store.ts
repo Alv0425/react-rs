@@ -8,7 +8,7 @@ import type {
   ProductsDict,
 } from '../types/state-types';
 import { persist } from 'zustand/middleware';
-import { isProducts, isProductsArray } from '../types/type-guards';
+import { isProducts, isProductsArray, sanitizeCart } from '../types/type-guards';
 
 type MiniShopStoreType = IShopState & ICatalogActions & ICartActions;
 
@@ -75,6 +75,13 @@ export const MiniShopStore = create<MiniShopStoreType>()(
     {
       name: STORAGE_CART_KEY,
       partialize: (state) => ({ cart: state.cart }),
+      merge: (persistedState, currentState) => {
+        const data = persistedState as MiniShopStoreType | undefined;
+        return {
+          ...currentState,
+          cart: sanitizeCart(data?.cart),
+        };
+      },
     },
   ),
 );

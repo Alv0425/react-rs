@@ -16,25 +16,26 @@ export function isProductInfo(value: unknown): value is IProductInfo {
   });
 }
 
+function isNumber(val: unknown): val is number {
+  return typeof val === 'number' && Number.isInteger(val) && val > 0;
+}
+
+const isValidIDKey = (key: string): boolean => /^[1-9]\d*$/u.test(key);
+
 export function isIdKeyedRecordOfType<T>(
   value: unknown,
   typeGuard: (v: unknown) => v is T,
-): value is Record<number, T> {
+): value is Record<string, T> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false;
   }
   return Object.entries(value).every(([key, val]) => {
-    const isNumericKey = key.trim() !== '' && !Number.isNaN(Number(key));
-    return isNumericKey && typeGuard(val);
+    return isValidIDKey(key) && typeGuard(val);
   });
 }
 
 function isArrayOfType<T>(value: unknown, typeGuard: (item: unknown) => item is T): value is T[] {
   return Array.isArray(value) && value.every((item) => typeGuard(item));
-}
-
-function isNumber(val: unknown): val is number {
-  return typeof val === 'number' && Number.isInteger(val);
 }
 
 export function isCart(value: unknown): value is CartDict {
@@ -51,4 +52,20 @@ export function isProductsArray(value: unknown): value is IProductInfo[] {
 
 export function isErrorResponse(value: unknown): value is IErrorResponse {
   return hasRequiredProps(value, { error: 'string' });
+}
+
+export function sanitizeCart(value: unknown) {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return {} as CartDict;
+  }
+
+  const sanitizedCart: CartDict = {};
+
+  for (const [key, val] of Object.entries(value)) {
+    if (isValidIDKey(key) && isNumber(val)) {
+      sanitizedCart[Number(key)] = val;
+    }
+  }
+
+  return sanitizedCart;
 }

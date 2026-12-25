@@ -114,8 +114,8 @@
 
 ## 2026-12-25 — Validate persisted cart data
 
-- **Did:** Chose to validate persisted cart data during Zustand persistence rehydration and sanitize invalid entries.
+- **Did:** Wired `sanitizeCart` into Zustand persist's `merge` option so rehydrated cart entries are sanitized.
 - **Options considered:** Validate in Zustand persist's merge option or use custom localStorage synchronization; discard the whole invalid cart or keep valid entries and remove invalid ones. Considered setup complexity, rehydration timing, and preserving valid entries. Reviewed `docs/state-management.md` → Zustand resources and the persistence middleware docs.
 - **Decision & justification:** Use the persist merge option and keep valid entries while dropping invalid ones — “this way it will remove invalid records only.”
 - **Concepts explained:** A whole-cart type guard only accepts or rejects the entire cart; retaining valid entries requires checking entries individually while rebuilding the cart.
-- **TODO:** Implement sanitization in the persist merge path and add focused tests for mixed valid/invalid persisted entries.
+- **TODO:** Narrow the persisted-state shape without an unchecked cast, validate cart ID keys, and add focused tests for mixed valid/invalid persisted entries.
