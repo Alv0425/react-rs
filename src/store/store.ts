@@ -3,36 +3,16 @@ import type {
   CartDict,
   ICartActions,
   ICatalogActions,
-  IErrorResponse,
   IShopState,
   ProductsDict,
 } from '../types/state-types';
 import { persist } from 'zustand/middleware';
-import { hasCartProp, isProducts, isProductsArray, sanitizeCart } from '../types/type-guards';
+import { hasCartProp, isProducts, sanitizeCart } from '../types/type-guards';
+import { fetchProducts } from '../data/fetch-products';
 
 type MiniShopStoreType = IShopState & ICatalogActions & ICartActions;
 
 const STORAGE_CART_KEY = 'state_management_key_Alv0425';
-
-const fetchProducts = async () => {
-  try {
-    const response = await fetch('/products.json');
-    if (!response.ok) {
-      return { error: `Error: ${response.status}` } as IErrorResponse;
-    }
-    const data: unknown = await response.json();
-
-    if (!isProductsArray(data)) return { error: 'Error: invalid response' } as IErrorResponse;
-
-    const productsMap: ProductsDict = {};
-    for (const item of data) {
-      productsMap[item.id] = item;
-    }
-    return productsMap;
-  } catch {
-    return { error: 'Error' } as IErrorResponse;
-  }
-};
 
 const emptyProducts = {} as ProductsDict;
 const emptyCart = {} as CartDict;
