@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { MiniShopStore } from './store';
+import { MiniShopStore, selectTotalCount, selectTotalPrice, type MiniShopStoreType } from './store';
 
 const STORAGE_CART_KEY = 'state_management_key_Alv0425';
 
@@ -99,5 +99,41 @@ describe('clearCart', () => {
     MiniShopStore.setState({ cart: { 1: 2, 2: 5 } });
     MiniShopStore.getState().clearCart();
     expect(MiniShopStore.getState().cart).toEqual({});
+  });
+});
+
+const mockState: MiniShopStoreType = {
+  ...MiniShopStore.getInitialState(),
+  products: {
+    1: {
+      id: 1,
+      title: 'sfd',
+      description: 'sdf',
+      price: 100,
+      imgURL: '/1.webp',
+    },
+    2: {
+      id: 2,
+      title: 'dgs',
+      description: 'dsgdfg',
+      price: 50,
+      imgURL: '/2.webp',
+    },
+  },
+  cart: {
+    1: 2,
+    2: 3,
+  },
+};
+
+describe('selectTotalPrice', () => {
+  it('returns total price', () => {
+    expect(selectTotalPrice(mockState)).toBe(350);
+  });
+});
+
+describe('selectTotalCount', () => {
+  it('returns total count', () => {
+    expect(selectTotalCount(mockState)).toBe(5);
   });
 });

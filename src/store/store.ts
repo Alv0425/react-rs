@@ -10,7 +10,7 @@ import { persist } from 'zustand/middleware';
 import { hasCartProp, isProducts, sanitizeCart } from '../types/type-guards';
 import { fetchProducts } from '../data/fetch-products';
 
-type MiniShopStoreType = IShopState & ICatalogActions & ICartActions;
+export type MiniShopStoreType = IShopState & ICatalogActions & ICartActions;
 
 const STORAGE_CART_KEY = 'state_management_key_Alv0425';
 
@@ -64,3 +64,12 @@ export const MiniShopStore = create<MiniShopStoreType>()(
     },
   ),
 );
+
+export const selectTotalCount = (state: MiniShopStoreType): number =>
+  Object.values(state.cart).reduce((sum, quantity) => sum + quantity, 0);
+
+export const selectTotalPrice = (state: MiniShopStoreType): number =>
+  Object.entries(state.cart).reduce((sum, [id, quantity]) => {
+    const product = state.products[id];
+    return product ? sum + product.price * quantity : sum;
+  }, 0);
