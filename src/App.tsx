@@ -1,5 +1,8 @@
+import { useEffect } from 'react';
 import { Header } from './components/header/header';
 import './main.css';
+import { useMiniShopStore } from './store/store';
+import { Catalog } from './components/catalog/catalog-grid';
 
 /**
  * Placeholder starting point.
@@ -10,16 +13,16 @@ import './main.css';
  * record each decision in CHANGELOG.md.
  */
 export function App() {
+  const setProducts = useMiniShopStore((state) => state.setProducts);
+
+  useEffect(() => {
+    setProducts();
+  }, [setProducts]);
   return (
     <>
       <Header />
       <main>
-        <h1>Mini-shop — start here</h1>
-        <p>
-          Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-          assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-          <code>CHANGELOG.md</code>.
-        </p>
+        <Catalog />
       </main>
     </>
   );

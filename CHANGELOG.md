@@ -126,4 +126,20 @@
 - **Options considered:** Test the sanitizer alone, persisted rehydration alone, or both. Weighed focused filtering coverage against verifying the Zustand persistence integration. Reviewed `docs/README.md` → Vitest/RTL and `docs/state-management.md` → Zustand Testing.
 - **Decision & justification:** Test both — “it will allow test more cases faster.. (both integration and sanitizer)”
 - **Concepts explained:** Unit tests isolate sanitization; an integration test verifies that the persist merge uses it during rehydration.
-- **TODO:** Connect the store and selectors to the product/cart UI and add component behavior tests.
+- **TODO:** Finish the cart UI and add component behavior tests.
+
+## 2026-12-25 — Plan product and cart UI
+
+- **Did:** Started the planned UI: App calls `setProducts` on mount, Catalog renders products, and each ProductCard selects its own quantity and calls cart actions. Cart UI and component tests are still pending.
+- **Options considered:** Keep the page responsibilities in App or split them across focused components; considered state ownership, selective subscriptions, and component testing. Reviewed `docs/TASK.md` Features 3–5 and `docs/state-management.md` → selective subscriptions.
+- **Decision & justification:** Use separate Catalog, ProductCard, and Cart responsibilities, with each ProductCard selecting only its own quantity — “I think this will help avoid unnecessary re-renders of product cards.”
+- **Concepts explained:** A component can subscribe to just the state it uses; the quantity action is currently named `setItemQuantity`.
+- **TODO:** Finish the cart UI and add component behavior tests.
+
+## 2026-12-25 — Defer product loading error-state placement
+
+- **Did:** Deferred deciding where product loading and error state should live.
+- **Options considered:** Keep loading/error status in Zustand or return a result from `setProducts` and keep the state in App. Considered whether other components need the status versus keeping loading concerns local. Reviewed `docs/state-management.md` → Zustand TypeScript/Testing.
+- **Decision & justification:** Deferred by student — “i havent decided yet where i will display loading indicators and errors..”; revisit how to surface failures now that App triggers product loading.
+- **Concepts explained:** `fetchProducts` currently returns an error object that `setProducts` ignores, so the failure path needs an explicit owner before it can be shown.
+- **TODO:** Decide loading/error-state ownership; `setProducts` currently ignores fetch errors.
