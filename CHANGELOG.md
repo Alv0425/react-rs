@@ -122,8 +122,8 @@
 
 ## 2026-12-25 — Choose cart persistence tests
 
-- **Did:** Chose to test both the cart sanitizer and persisted-store rehydration; added sanitizer unit tests and store rehydration tests.
+- **Did:** Chose to test both the cart sanitizer and persisted-store rehydration; added sanitizer, rehydration, and cart-action tests.
 - **Options considered:** Test the sanitizer alone, persisted rehydration alone, or both. Weighed focused filtering coverage against verifying the Zustand persistence integration. Reviewed `docs/README.md` → Vitest/RTL and `docs/state-management.md` → Zustand Testing.
 - **Decision & justification:** Test both — “it will allow test more cases faster.. (both integration and sanitizer)”
 - **Concepts explained:** Unit tests isolate sanitization; an integration test verifies that the persist merge uses it during rehydration.
-- **TODO:** Add focused tests for cart actions and selectors as those behaviors are implemented.
+- **TODO:** Add selector tests once selectors are implemented.

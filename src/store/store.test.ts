@@ -3,12 +3,12 @@ import { MiniShopStore } from './store';
 
 const STORAGE_CART_KEY = 'state_management_key_Alv0425';
 
-describe('MiniShopStore persistence rehydration', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    MiniShopStore.setState({ products: {}, cart: {} });
-  });
+beforeEach(() => {
+  localStorage.clear();
+  MiniShopStore.setState({ products: {}, cart: {} });
+});
 
+describe('MiniShopStore persistence rehydration', () => {
   it('rehydrates valid cart entries from { cart } and removes invalid ones', async () => {
     localStorage.setItem(
       STORAGE_CART_KEY,
@@ -48,6 +48,56 @@ describe('MiniShopStore persistence rehydration', () => {
 
     await MiniShopStore.persist.rehydrate();
 
+    expect(MiniShopStore.getState().cart).toEqual({});
+  });
+});
+
+describe('addItem', () => {
+  it('adds a new item and increments existing ones', () => {
+    const { addItem } = MiniShopStore.getState();
+    addItem(1);
+    expect(MiniShopStore.getState().cart).toEqual({ 1: 1 });
+    addItem(1);
+    addItem(2);
+    expect(MiniShopStore.getState().cart).toEqual({ 1: 2, 2: 1 });
+  });
+});
+
+describe('setItemQuantity', () => {
+  it('sets valid quantities', () => {
+    const { setItemQuantity } = MiniShopStore.getState();
+    setItemQuantity(1, 5);
+    expect(MiniShopStore.getState().cart).toEqual({ 1: 5 });
+    setItemQuantity(1, 2);
+    expect(MiniShopStore.getState().cart).toEqual({ 1: 2 });
+  });
+
+  it('removes the item when quantity is 0 or negative int', () => {
+    MiniShopStore.setState({ cart: { 1: 1, 2: 1 } });
+    const { setItemQuantity } = MiniShopStore.getState();
+    setItemQuantity(1, 0);
+    expect(MiniShopStore.getState().cart).toEqual({ 2: 1 });
+    setItemQuantity(2, -1);
+    expect(MiniShopStore.getState().cart).toEqual({});
+  });
+
+  it('leaves the cart unchanged for invalid quantity', () => {
+    const initialCart = { 1: 2 };
+    MiniShopStore.setState({ cart: initialCart });
+    const { setItemQuantity } = MiniShopStore.getState();
+    setItemQuantity(1, Number.NaN);
+    expect(MiniShopStore.getState().cart).toBe(initialCart);
+    setItemQuantity(1, 1.5);
+    expect(MiniShopStore.getState().cart).toBe(initialCart);
+    setItemQuantity(1, Number.POSITIVE_INFINITY);
+    expect(MiniShopStore.getState().cart).toBe(initialCart);
+  });
+});
+
+describe('clearCart', () => {
+  it('removes all items from the cart', () => {
+    MiniShopStore.setState({ cart: { 1: 2, 2: 5 } });
+    MiniShopStore.getState().clearCart();
     expect(MiniShopStore.getState().cart).toEqual({});
   });
 });
