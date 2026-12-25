@@ -111,3 +111,11 @@
 - **Decision & justification:** Use `Record<string, IProductInfo>` for products, keyed by product ID, and `Record<string, number>` for the cart, mapping product IDs to quantities. This builds on the earlier rationale that keyed products simplify lookup and ID-plus-quantity keeps cart data compact.
 - **Concepts explained:** JavaScript object keys are strings, so product IDs are represented as string keys in these `Record` types.
 - **TODO:** Implement the store using the existing `IProductInfo` fields.
+
+## 2026-12-25 — Validate persisted cart data
+
+- **Did:** Chose to validate persisted cart data during Zustand persistence rehydration and sanitize invalid entries.
+- **Options considered:** Validate in Zustand persist's merge option or use custom localStorage synchronization; discard the whole invalid cart or keep valid entries and remove invalid ones. Considered setup complexity, rehydration timing, and preserving valid entries. Reviewed `docs/state-management.md` → Zustand resources and the persistence middleware docs.
+- **Decision & justification:** Use the persist merge option and keep valid entries while dropping invalid ones — “this way it will remove invalid records only.”
+- **Concepts explained:** A whole-cart type guard only accepts or rejects the entire cart; retaining valid entries requires checking entries individually while rebuilding the cart.
+- **TODO:** Implement sanitization in the persist merge path and add focused tests for mixed valid/invalid persisted entries.
