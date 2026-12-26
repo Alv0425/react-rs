@@ -1,4 +1,4 @@
-import { useProducts } from '../../store/store';
+import { useProducts } from '../../store/selectors';
 import styles from './catalog.module.css';
 import { ProductCard } from './product-card';
 

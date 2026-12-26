@@ -3,6 +3,7 @@ import { Header } from './components/header/header';
 import './main.css';
 import { useMiniShopStore } from './store/store';
 import { Catalog } from './components/catalog/catalog-grid';
+import { Cart } from './components/cart/cart';
 
 /**
  * Placeholder starting point.
@@ -23,6 +24,9 @@ export function App() {
       <Header />
       <main>
         <Catalog />
+        <aside>
+          <Cart />
+        </aside>
       </main>
     </>
   );

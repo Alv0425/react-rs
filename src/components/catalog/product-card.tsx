@@ -1,12 +1,13 @@
-import { useMiniShopStore, useItemQuantity } from '../../store/store';
+import { useItemQuantity } from '../../store/selectors';
+import { useMiniShopStore } from '../../store/store';
 import type { IProductInfo } from '../../types/products-types';
+import { QuantityControls } from '../ui/quantity-controls';
 import { ProductImage } from './product-card-image';
 import styles from './product-card.module.css';
 
 export function ProductCard({ product }: { product: IProductInfo }) {
   const quantity = useItemQuantity(product.id);
   const addItem = useMiniShopStore((state) => state.addItem);
-  const setQuantity = useMiniShopStore((state) => state.setItemQuantity);
   return (
     <article className={styles.productCard}>
       <ProductImage product={product} className={styles.productCard__image} />
@@ -23,25 +24,7 @@ export function ProductCard({ product }: { product: IProductInfo }) {
             + Add
           </button>
         )}
-        {quantity > 0 && (
-          <div className={styles.productCard__controls}>
-            <button
-              type="button"
-              onClick={() => setQuantity(product.id, quantity - 1)}
-              className={styles.productCard__quantityBtn}
-            >
-              -
-            </button>
-            <span>{quantity}</span>
-            <button
-              type="button"
-              onClick={() => setQuantity(product.id, quantity + 1)}
-              className={styles.productCard__quantityBtn}
-            >
-              +
-            </button>
-          </div>
-        )}
+        {quantity > 0 && <QuantityControls productId={product.id} quantity={quantity} />}
       </div>
     </article>
   );
