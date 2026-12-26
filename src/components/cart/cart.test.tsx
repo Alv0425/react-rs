@@ -88,7 +88,7 @@ it('hides "Clear cart" button when totalItems is 0', () => {
   expect(screen.getByText('$0.00')).toBeInTheDocument();
 });
 
-it('renders unit price and subtotal for each cart item', () => {
+it('renders price and subtotal for each cart item', () => {
   render(<Cart />);
 
   const listItems = screen.getAllByRole('listitem');

@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: IProductInfo }) {
   const quantity = useItemQuantity(product.id);
   const addItem = useMiniShopStore((state) => state.addItem);
   return (
-    <article className={styles.productCard}>
+    <article data-testid="product-card" className={styles.productCard}>
       <ProductImage product={product} className={styles.productCard__image} />
       <h2 className={styles.productCard__title}>{product.title}</h2>
       <p className={styles.productCard__description}>{product.description}</p>
