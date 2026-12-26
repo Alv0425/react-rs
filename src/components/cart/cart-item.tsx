@@ -1,6 +1,6 @@
 import { useMiniShopStore } from '../../store/store';
 import type { IProductInfo } from '../../types/products-types';
-import { ProductImage } from '../catalog/product-card-image';
+import { ProductImage } from '../ui/product-image';
 import { QuantityControls } from '../ui/quantity-controls';
 import styles from './cart.module.css';
 

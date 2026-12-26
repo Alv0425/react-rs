@@ -43,7 +43,7 @@ describe('ThemeContext', () => {
     localStorage.clear();
   });
 
-  it('switches theme and saves it to localStorage', () => {
+  it('switches theme and saves it to localStorage', async () => {
     const { container } = render(
       <ThemeProvider>
         <App />
@@ -59,5 +59,9 @@ describe('ThemeContext', () => {
 
     expect(wrapper).toHaveAttribute('data-theme', 'dark');
     expect(localStorage.getItem('alv_0425_mini_shop_theme')).toBe(JSON.stringify('dark'));
+
+    await waitFor(() => {
+      expect(fetchProducts).toHaveBeenCalled();
+    });
   });
 });

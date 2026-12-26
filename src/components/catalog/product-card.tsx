@@ -2,7 +2,7 @@ import { useItemQuantity } from '../../store/selectors';
 import { useMiniShopStore } from '../../store/store';
 import type { IProductInfo } from '../../types/products-types';
 import { QuantityControls } from '../ui/quantity-controls';
-import { ProductImage } from './product-card-image';
+import { ProductImage } from '../ui/product-image';
 import styles from './product-card.module.css';
 
 export function ProductCard({ product }: { product: IProductInfo }) {
