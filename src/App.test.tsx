@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { App } from './App';
 import { ThemeProvider } from './theme-context/theme-context';
 import { fetchProducts } from './data/fetch-products';
@@ -35,5 +35,29 @@ describe('App', () => {
     await waitFor(() => {
       expect(fetchProducts).toHaveBeenCalled();
     });
+  });
+});
+
+describe('ThemeContext', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('switches theme and saves it to localStorage', () => {
+    const { container } = render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>,
+    );
+
+    const wrapper = container.querySelector('.app__wrapper');
+
+    expect(wrapper).toHaveAttribute('data-theme', 'light');
+
+    const themeButton = screen.getByRole('button', { name: 'theme-toggler' });
+    fireEvent.click(themeButton);
+
+    expect(wrapper).toHaveAttribute('data-theme', 'dark');
+    expect(localStorage.getItem('alv_0425_mini_shop_theme')).toBe(JSON.stringify('dark'));
   });
 });
