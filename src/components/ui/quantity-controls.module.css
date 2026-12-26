@@ -1,0 +1,20 @@
+.quantityControls {
+  display: flex;
+  padding: 5px 7px;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  background-color: var(--color-featured-surface);
+  font-size: 11px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-action);
+}
+
+.quantityControls__button {
+  background-color: transparent;
+  font-size: 11px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-action);
+}
