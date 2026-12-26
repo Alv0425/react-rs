@@ -109,7 +109,7 @@ test('4. decrease quantity and remove an item from cart', async ({ page }) => {
   await expect(page.getByText('$0.00').last()).toBeVisible();
 });
 
-test('5. Clear the cart', async ({ page }) => {
+test('5. clear the cart', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
@@ -122,4 +122,24 @@ test('5. Clear the cart', async ({ page }) => {
 
   await expect(page.locator('li')).toHaveCount(0);
   await expect(page.getByTestId('cart-badge')).toHaveText('0 items');
+});
+
+test('6. cart persists after reload', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.getByTestId('product-card');
+  const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
+  await firstCard.getByRole('button', { name: '+ Add' }).click();
+
+  await expect(page.getByTestId('cart-badge')).toHaveText('1 items');
+  await expect(page.getByText('$35.00').last()).toBeVisible();
+
+  await page.reload();
+  const mugCartItem = page
+    .getByTestId('cart-item')
+    .filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
+
+  await expect(mugCartItem).toBeVisible();
+  await expect(mugCartItem.getByText('1', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('cart-badge')).toHaveText('1 items');
+  await expect(page.getByText('$35.00').last()).toBeVisible();
 });
