@@ -38,10 +38,6 @@ function isArrayOfType<T>(value: unknown, typeGuard: (item: unknown) => item is 
   return Array.isArray(value) && value.every((item) => typeGuard(item));
 }
 
-export function isCart(value: unknown): value is CartDict {
-  return isIdKeyedRecordOfType<number>(value, isNumber);
-}
-
 export function isProducts(value: unknown): value is ProductsDict {
   return isIdKeyedRecordOfType<IProductInfo>(value, isProductInfo);
 }
