@@ -1,5 +1,12 @@
 import { mockProducts } from '../mocks';
-import { isProductInfo, isProductsArray, isTheme, sanitizeCart } from './type-guards';
+import {
+  isErrorResponse,
+  isProductInfo,
+  isProducts,
+  isProductsArray,
+  isTheme,
+  sanitizeCart,
+} from './type-guards';
 
 const validProduct = mockProducts[0];
 
@@ -74,5 +81,26 @@ describe('isProductsArray', () => {
   it('returns false if any element is invalid or input is not an array', () => {
     expect(isProductsArray([validProduct, { id: 2 }])).toBe(false);
     expect(isProductsArray(null)).toBe(false);
+  });
+});
+
+describe('isErrorResponse', () => {
+  it('returns true when object has a string error property', () => {
+    expect(isErrorResponse({ error: 'Not found' })).toBe(true);
+  });
+
+  it('returns false for missing or non-string error property', () => {
+    expect(isErrorResponse({ error: 404 })).toBe(false);
+    expect(isErrorResponse({ message: 'Not found' })).toBe(false);
+    expect(isErrorResponse(null)).toBe(false);
+  });
+});
+
+describe('isProduct', () => {
+  it('validates a valid ProductsDict via isProducts', () => {
+    expect(isProducts({ '1': validProduct })).toBe(true);
+    expect(isProducts({ '1': validProduct, '2': { id: 2 } })).toBe(false);
+    expect(isProducts({ '1': validProduct, dfg: validProduct })).toBe(false);
+    expect(isProducts(null)).toBe(false);
   });
 });
