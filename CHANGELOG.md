@@ -159,3 +159,10 @@
 - **Decision & justification:** Store the fetch status in Zustand and render mutually exclusive states in the catalog — “I added isLoading and error flags in store and showing indicators in catalog grid.”
 - **Concepts explained:** The initial fetch sets loading, a successful response replaces products and clears the error, and an error response stops loading and exposes the fetch message. The catalog only renders product cards when neither loading nor an error is active.
 - **TODO:** Add loading and error tests, add accessible status/alert semantics, and expand component and E2E coverage.
+
+## 2026-12-26 — Verify catalog component tests
+
+- **Did:** Ran the Vitest suite and confirmed that all catalog component tests pass. The full suite reports 10 passing test files and 57 passing tests.
+- **Test coverage checked:** Catalog rendering for loaded, loading, error, and empty states; add-to-cart behavior; and increment/decrement quantity controls.
+- **Concepts explained:** Mocked store and selector hooks isolate catalog behavior, so rendering and action calls can be verified without exercising the full persisted store implementation.
+- **TODO:** Consider adding a negative quantity edge case or user-interaction assertions for the component tests, then expand E2E coverage for the complete catalog-to-cart flow.
