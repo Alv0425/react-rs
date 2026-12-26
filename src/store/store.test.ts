@@ -1,10 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import {
-  useMiniShopStore,
-  selectTotalCount,
-  selectTotalPrice,
-  type MiniShopStoreType,
-} from './store';
+import { useMiniShopStore, type MiniShopStoreType } from './store';
+import { selectTotalCount, selectTotalPrice } from './selectors';
 
 const STORAGE_CART_KEY = 'state_management_key_Alv0425';
 

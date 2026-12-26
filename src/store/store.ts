@@ -64,17 +64,3 @@ export const useMiniShopStore = create<MiniShopStoreType>()(
     },
   ),
 );
-
-export const selectTotalCount = (state: MiniShopStoreType): number =>
-  Object.values(state.cart).reduce((sum, quantity) => sum + quantity, 0);
-
-export const selectTotalPrice = (state: MiniShopStoreType): number =>
-  Object.entries(state.cart).reduce((sum, [id, quantity]) => {
-    const product = state.products[id];
-    return product ? sum + product.price * quantity : sum;
-  }, 0);
-
-export const useItemQuantity = (productId: number): number =>
-  useMiniShopStore((state) => state.cart[productId] ?? 0);
-
-export const useProducts = (): ProductsDict => useMiniShopStore((state) => state.products);
