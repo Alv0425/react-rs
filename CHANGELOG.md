@@ -143,3 +143,11 @@
 - **Decision & justification:** Deferred by student — “i havent decided yet where i will display loading indicators and errors..”; revisit how to surface failures now that App triggers product loading.
 - **Concepts explained:** `fetchProducts` currently returns an error object that `setProducts` ignores, so the failure path needs an explicit owner before it can be shown.
 - **TODO:** Decide loading/error-state ownership; `setProducts` currently ignores fetch errors.
+
+## 2026-12-26 — Implement cart component
+
+- **Did:** Added the integrated cart flyout, cart item rows, quantity controls, item removal, clear-cart action, and live item-count and price totals. The cart uses Zustand selectors and remains visually open or closed through local component state.
+- **Options considered:** Read the whole store versus using focused cart selectors and hooks; render cart entries by copying product data versus looking up products from the products dictionary. Considered re-renders, total/quantity derivation, and keeping products as the single source of truth.
+- **Decision & justification:** Use focused cart selectors and ID-based cart entries — “I want to keep the cart UI separate and connected to the store, while product details stay in the products dictionary.”
+- **Concepts explained:** The cart is rendered as derived UI from `cart` quantities plus `products`; changing a quantity updates the store and the item/subtotal/summary views without duplicating product or total state.
+- **TODO:** Add loading and fetch-error state so product failures are visible to the user, then add component and E2E coverage for cart behavior.
