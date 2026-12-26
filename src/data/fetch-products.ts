@@ -5,11 +5,11 @@ export const fetchProducts = async () => {
   try {
     const response = await fetch('/products.json');
     if (!response.ok) {
-      return { error: `Error: ${response.status}` } as IErrorResponse;
+      return { error: `Failed to fetch. Error status: ${response.status}` } as IErrorResponse;
     }
     const data: unknown = await response.json();
 
-    if (!isProductsArray(data)) return { error: 'Error: invalid response' } as IErrorResponse;
+    if (!isProductsArray(data)) return { error: 'Error: Invalid response' } as IErrorResponse;
 
     const productsMap: ProductsDict = {};
     for (const item of data) {
@@ -17,6 +17,6 @@ export const fetchProducts = async () => {
     }
     return productsMap;
   } catch {
-    return { error: 'Error' } as IErrorResponse;
+    return { error: 'Failed to fetch' } as IErrorResponse;
   }
 };
