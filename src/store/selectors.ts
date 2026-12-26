@@ -12,8 +12,8 @@ export const selectTotalPrice = (state: MiniShopStoreType): number =>
     return product ? sum + product.price * quantity : sum;
   }, 0);
 
-export const useSelectTotalCount = () => selectTotalCount(useMiniShopStore());
-export const useSelectTotalPrice = () => selectTotalPrice(useMiniShopStore());
+export const useSelectTotalCount = () => useMiniShopStore(selectTotalCount);
+export const useSelectTotalPrice = () => useMiniShopStore(selectTotalPrice);
 
 export const useItemQuantity = (productId: number): number =>
   useMiniShopStore((state) => state.cart[productId] ?? 0);
