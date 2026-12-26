@@ -3,6 +3,11 @@ import { useMiniShopStore, type MiniShopStoreType } from './store';
 import type { IProductInfo } from '../types/products-types';
 import type { ProductsDict } from '../types/state-types';
 
+interface ICartItem {
+  product: IProductInfo;
+  quantity: number;
+}
+
 export const selectTotalCount = (state: MiniShopStoreType): number =>
   Object.values(state.cart).reduce((sum, quantity) => sum + quantity, 0);
 
@@ -19,11 +24,6 @@ export const useItemQuantity = (productId: number): number =>
   useMiniShopStore((state) => state.cart[productId] ?? 0);
 
 export const useProducts = (): ProductsDict => useMiniShopStore((state) => state.products);
-
-interface ICartItem {
-  product: IProductInfo;
-  quantity: number;
-}
 
 export const useCartItems = (): ICartItem[] => {
   const cart = useMiniShopStore((state) => state.cart);
