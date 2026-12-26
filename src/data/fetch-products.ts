@@ -3,7 +3,7 @@ import { isProductsArray } from '../types/type-guards';
 
 export const fetchProducts = async () => {
   try {
-    const response = await fetch('/products.json');
+    const response = await fetch(`${import.meta.env.BASE_URL}products.json`);
     if (!response.ok) {
       return { error: `Failed to fetch. Error status: ${response.status}` } as IErrorResponse;
     }

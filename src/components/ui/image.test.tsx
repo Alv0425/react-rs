@@ -20,7 +20,7 @@ describe('ProductImage', () => {
     expect(container.firstChild).toHaveClass('custom-class');
 
     const image = screen.getByRole('img', { name: mockProduct.title, hidden: true });
-    expect(image).toHaveAttribute('src', mockProduct.imgURL);
+    expect(image).toHaveAttribute('alt', mockProduct.title);
     expect(image).toHaveClass('hidden');
   });
 

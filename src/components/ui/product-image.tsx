@@ -17,7 +17,7 @@ export function ProductImage({ product, className }: { product: IProductInfo; cl
 
       {status !== 'error' && (
         <img
-          src={product.imgURL}
+          src={`${import.meta.env.BASE_URL}${product.imgURL}`}
           alt={product.title}
           className={`${className} ${status === 'loading' ? styles.hidden : ''}`}
           onLoad={() => setStatus('ready')}

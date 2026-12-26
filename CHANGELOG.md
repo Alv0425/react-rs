@@ -166,3 +166,19 @@
 - **Test coverage checked:** Catalog rendering for loaded, loading, error, and empty states; add-to-cart behavior; and increment/decrement quantity controls.
 - **Concepts explained:** Mocked store and selector hooks isolate catalog behavior, so rendering and action calls can be verified without exercising the full persisted store implementation.
 - **TODO:** Consider adding a negative quantity edge case or user-interaction assertions for the component tests, then expand E2E coverage for the complete catalog-to-cart flow.
+
+## 2026-12-26 — Choose GitHub Pages subpath approach
+
+- **Did:** Recorded the deployment-path approach; no implementation changes made.
+- **Options considered:** Configure the app's asset paths for the existing `/react-rs/state-management/` URL or deploy it at the domain root. Considered whether to keep the current URL and how GitHub Pages serves the build.
+- **Decision & justification:** Configure for the existing subpath — “i just want to try fix auto deploy on githubpages.”
+- **Concepts explained:** A leading slash in a URL resolves from the domain root; Vite's `base` sets the deployment prefix for built assets.
+- **TODO:** Configure the Vite base path, then make the products JSON and image URLs use that base.
+
+## 2026-12-26 — Run E2E at the deployment subpath
+
+- **Did:** Recorded the Playwright URL approach; no E2E configuration changes made.
+- **Options considered:** Run Playwright at the deployed subpath or use a separate root-based test build; considered how closely E2E should match the production URL.
+- **Decision & justification:** Use the deployment subpath — “thinking it can be fixed in playwright config.”
+- **Concepts explained:** Playwright's `baseURL` is prepended to relative `page.goto()` paths.
+- **TODO:** Update the Playwright URLs to include `/react-rs/state-management/` and rerun E2E.
