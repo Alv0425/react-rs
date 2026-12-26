@@ -151,3 +151,11 @@
 - **Decision & justification:** Use focused cart selectors and ID-based cart entries — “I want to keep the cart UI separate and connected to the store, while product details stay in the products dictionary.”
 - **Concepts explained:** The cart is rendered as derived UI from `cart` quantities plus `products`; changing a quantity updates the store and the item/subtotal/summary views without duplicating product or total state.
 - **TODO:** Add loading and fetch-error state so product failures are visible to the user, then add component and E2E coverage for cart behavior.
+
+## 2026-12-26 — Implement product loading and error state
+
+- **Did:** Added `isLoading` and `error` to the Zustand shop state, updated `setProducts` to set loading and clear old errors before fetching, and returned loading/error/catalog states from the catalog grid.
+- **Options considered:** Keep loading and errors local to the catalog or store them in Zustand; show both loading and error indicators simultaneously or render one state at a time.
+- **Decision & justification:** Store the fetch status in Zustand and render mutually exclusive states in the catalog — “I added isLoading and error flags in store and showing indicators in catalog grid.”
+- **Concepts explained:** The initial fetch sets loading, a successful response replaces products and clears the error, and an error response stops loading and exposes the fetch message. The catalog only renders product cards when neither loading nor an error is active.
+- **TODO:** Add loading and error tests, add accessible status/alert semantics, and expand component and E2E coverage.

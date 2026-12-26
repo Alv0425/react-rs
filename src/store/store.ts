@@ -7,7 +7,7 @@ import type {
   ProductsDict,
 } from '../types/state-types';
 import { persist } from 'zustand/middleware';
-import { hasCartProp, isProducts, sanitizeCart } from '../types/type-guards';
+import { hasCartProp, isErrorResponse, isProducts, sanitizeCart } from '../types/type-guards';
 import { fetchProducts } from '../data/fetch-products';
 
 export type MiniShopStoreType = IShopState & ICatalogActions & ICartActions;
@@ -22,10 +22,16 @@ export const useMiniShopStore = create<MiniShopStoreType>()(
     (set) => ({
       products: emptyProducts,
       cart: emptyCart,
+      isLoading: false,
+      error: null,
       setProducts: async () => {
+        set({ isLoading: true, error: null });
         const products = await fetchProducts();
         if (isProducts(products)) {
-          set({ products: products });
+          set({ products: products, error: null, isLoading: false });
+        }
+        if (isErrorResponse(products)) {
+          set({ error: products.error, isLoading: false });
         }
       },
       addItem: (id) =>

@@ -15,6 +15,8 @@ export type CartDict = Record<string, number>;
 export interface IShopState {
   products: ProductsDict;
   cart: CartDict;
+  isLoading: boolean;
+  error: string | null;
 }
 
 export interface ICatalogActions {
