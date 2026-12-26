@@ -7,7 +7,7 @@ import styles from './cart.module.css';
 export function CartItem({ product, quantity }: { product: IProductInfo; quantity: number }) {
   const setQuantity = useMiniShopStore((state) => state.setItemQuantity);
   return (
-    <li className={styles.cart__item}>
+    <li data-testid="cart-item" className={styles.cart__item}>
       <div className={styles.cart__itemImageWrapper}>
         <ProductImage product={product} className={styles.cart__itemImage} />
       </div>

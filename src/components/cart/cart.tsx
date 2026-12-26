@@ -13,7 +13,10 @@ export function Cart() {
   const clearCart = useMiniShopStore((state) => state.clearCart);
   const [isCartOpen, setIsCartOpen] = useState(true);
   return (
-    <div className={`${styles.cart} ${isCartOpen ? styles.cart_open : styles.cart_closed}`}>
+    <div
+      data-testid="cart"
+      className={`${styles.cart} ${isCartOpen ? styles.cart_open : styles.cart_closed}`}
+    >
       <div className={styles.cart__shortcut}>
         <BagIcon className={styles.cart__shortcutIcon} />
         <div className={styles.cart__shortcutDetails}>
@@ -26,7 +29,9 @@ export function Cart() {
       </div>
       <div className={styles.cart__header}>
         <h2 className={styles.cart__title}>Cart</h2>
-        <p className={styles.cart__badge}>{totalItems} items</p>
+        <p data-testid="cart-badge" className={styles.cart__badge}>
+          {totalItems} items
+        </p>
         <button className={styles.cart__closeBtn} onClick={() => setIsCartOpen(false)}>
           ✕
         </button>
