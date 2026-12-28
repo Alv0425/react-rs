@@ -49,6 +49,7 @@ describe('ThemeContext', () => {
   });
 
   it('falls back to light theme when localStorage contains invalid value', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     localStorage.setItem(LOCALSTORAGE_THEME_KEY, JSON.stringify('invalid-theme'));
 
     const { container } = renderWithRouter();
@@ -56,6 +57,9 @@ describe('ThemeContext', () => {
 
     await screen.findByRole('button', { name: 'theme-toggler' });
     expect(wrapper).toHaveAttribute('data-theme', 'light');
+    expect(consoleSpy).toHaveBeenCalledWith(
+      `Data from localStorage key "${LOCALSTORAGE_THEME_KEY}" does not match expected type.`,
+    );
   });
 });
 

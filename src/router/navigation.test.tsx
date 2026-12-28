@@ -1,6 +1,22 @@
 import { renderWithRouter } from '../utils/test-utils';
 import { fireEvent, screen } from '@testing-library/react';
 
+function cssModuleMock() {
+  return {
+    default: new Proxy(
+      {},
+      {
+        get: (_target, prop) => String(prop),
+      },
+    ),
+  };
+}
+
+vi.mock('../../main.css', () => ({}));
+vi.mock('../components/header/header.module.css', () => cssModuleMock());
+vi.mock('../components/catalog/catalog.module.css', () => cssModuleMock());
+vi.mock('../components/cart/cart.module.css', () => cssModuleMock());
+
 describe('Navigation', () => {
   it('renders About page when navigating to "/react-rs/state-management/about"', async () => {
     renderWithRouter(['/react-rs/state-management/about']);
