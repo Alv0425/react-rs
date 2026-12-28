@@ -122,11 +122,11 @@ it('toggles between open and closed states when close and view buttons are click
   const { container } = render(<Cart />);
   const cartWrapper = container.firstChild as HTMLElement;
 
-  expect(cartWrapper.className).toContain(styles.cart_open);
-
-  fireEvent.click(screen.getByRole('button', { name: '✕', hidden: true }));
   expect(cartWrapper.className).toContain(styles.cart_closed);
 
   fireEvent.click(screen.getByRole('button', { name: /View cart/iu, hidden: true }));
   expect(cartWrapper.className).toContain(styles.cart_open);
+
+  fireEvent.click(screen.getByRole('button', { name: '✕', hidden: true }));
+  expect(cartWrapper.className).toContain(styles.cart_closed);
 });

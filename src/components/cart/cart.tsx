@@ -11,7 +11,7 @@ export function Cart() {
   const totalItems = useSelectTotalCount();
   const totalPrice = useSelectTotalPrice().toFixed(2);
   const clearCart = useMiniShopStore((state) => state.clearCart);
-  const [isCartOpen, setIsCartOpen] = useState(true);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   return (
     <div
       data-testid="cart"
