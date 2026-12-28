@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useMiniShopStore } from '../../store/store';
 import { CartItem } from './cart-item';
-import BagIcon from '../../assets/icons/bag.svg?react';
-import OpenIcon from '../../assets/icons/open.svg?react';
 import styles from './cart.module.css';
 import { useCartItems, useSelectTotalCount, useSelectTotalPrice } from '../../store/selectors';
+import { CartShortCut } from './cart-shortcut';
 
 export function Cart() {
   const cartItems = useCartItems();
@@ -17,16 +16,7 @@ export function Cart() {
       data-testid="cart"
       className={`${styles.cart} ${isCartOpen ? styles.cart_open : styles.cart_closed}`}
     >
-      <div className={styles.cart__shortcut}>
-        <BagIcon className={styles.cart__shortcutIcon} />
-        <div className={styles.cart__shortcutDetails}>
-          <h3>Cart · {totalItems} items</h3>
-          <p>${totalPrice} total</p>
-        </div>
-        <button className={styles.cart__showCartButton} onClick={() => setIsCartOpen(true)}>
-          View cart <OpenIcon className={styles.cart__buttonIcon} />
-        </button>
-      </div>
+      <CartShortCut totalItems={totalItems} totalPrice={totalPrice} setIsCartOpen={setIsCartOpen} />
       <div className={styles.cart__header}>
         <h2 className={styles.cart__title}>Cart</h2>
         <p data-testid="cart-badge" className={styles.cart__badge}>
