@@ -63,7 +63,7 @@ test('2. app displays products and cart and loading indicator', async ({ page })
   expect(cart).toBeVisible();
 });
 
-test('2. add an item to the cart', async ({ page }) => {
+test('3. add an item to the cart', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const mugCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
@@ -73,7 +73,7 @@ test('2. add an item to the cart', async ({ page }) => {
   await expect(page.getByText('$35.00').last()).toBeVisible();
 });
 
-test('3. change product quantity inside cart', async ({ page }) => {
+test('4. change product quantity inside cart', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
@@ -87,7 +87,7 @@ test('3. change product quantity inside cart', async ({ page }) => {
   await expect(page.locator('div').filter({ hasText: /^Total:\$70\.00$/u })).toBeVisible();
 });
 
-test('4. decrease quantity and remove an item from cart', async ({ page }) => {
+test('5. decrease quantity and remove an item from cart', async ({ page }) => {
   await page.goto('/');
 
   const cards = page.getByTestId('product-card');
@@ -109,7 +109,7 @@ test('4. decrease quantity and remove an item from cart', async ({ page }) => {
   await expect(page.getByText('$0.00').last()).toBeVisible();
 });
 
-test('5. clear the cart', async ({ page }) => {
+test('6. clear the cart', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
@@ -124,7 +124,7 @@ test('5. clear the cart', async ({ page }) => {
   await expect(page.getByTestId('cart-badge')).toHaveText('0 items');
 });
 
-test('6. cart persists after reload', async ({ page }) => {
+test('7. cart persists after reload', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
@@ -144,7 +144,7 @@ test('6. cart persists after reload', async ({ page }) => {
   await expect(page.getByText('$35.00').last()).toBeVisible();
 });
 
-test('7. cart persists after navigation', async ({ page }) => {
+test('8. cart persists after navigation', async ({ page }) => {
   await page.goto('/');
   const cards = page.getByTestId('product-card');
   const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
