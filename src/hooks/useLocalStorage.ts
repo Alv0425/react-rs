@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
   typeGuard: (value: unknown) => value is T,
-): [T, (value: T) => void] {
+): [T, Dispatch<SetStateAction<T>>] {
   const [storedValue, setValue] = useState<T>(() => {
     try {
       const item = localStorage.getItem(key);
