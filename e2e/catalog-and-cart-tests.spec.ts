@@ -143,3 +143,28 @@ test('6. cart persists after reload', async ({ page }) => {
   await expect(page.getByTestId('cart-badge')).toHaveText('1 items');
   await expect(page.getByText('$35.00').last()).toBeVisible();
 });
+
+test('7. cart persists after navigation', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.getByTestId('product-card');
+  const firstCard = cards.filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
+  await firstCard.getByRole('button', { name: '+ Add' }).click();
+
+  await expect(page.getByTestId('cart-badge')).toHaveText('1 items');
+  await expect(page.getByText('$35.00').last()).toBeVisible();
+
+  const linkAbout = page.getByRole('link', { name: 'ABOUT' });
+  await linkAbout.click();
+  await expect(page).toHaveURL(/about/u);
+  const linkShop = page.getByRole('link', { name: 'SHOP' });
+  await linkShop.click();
+
+  const mugCartItem = page
+    .getByTestId('cart-item')
+    .filter({ has: page.getByRole('heading', { name: 'Coastal Mug' }) });
+
+  await expect(mugCartItem).toBeVisible();
+  await expect(mugCartItem.getByText('1', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('cart-badge')).toHaveText('1 items');
+  await expect(page.getByText('$35.00').last()).toBeVisible();
+});
