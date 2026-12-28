@@ -1,0 +1,54 @@
+.header__themeToggler {
+  display: flex;
+  flex-shrink: 0;
+  position: relative;
+  background-color: var(--color-canvas);
+  border: var(--color-border) 1px solid;
+  border-radius: 24px;
+  width: 58px;
+  padding: 3px;
+  height: 32px;
+}
+
+.header__themeTogglerCircle {
+  display: flex;
+  width: 50%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--color-action);
+  transition: 0.2s ease;
+}
+
+.header__themeToggler.dark .header__themeTogglerCircle {
+  transform: translateX(100%);
+}
+
+.header__themeTogglerIconLight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.header__themeTogglerIconLight {
+  stroke: #ffffff;
+}
+
+.header__themeToggler.dark .header__themeTogglerIconLight {
+  stroke: var(--color-muted-text);
+}
+
+.header__themeTogglerIconDark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+}
+
+.header__themeTogglerIconDark {
+  stroke: var(--color-on-action);
+}
+
+.header__themeToggler.light .header__themeTogglerIconDark {
+  stroke: var(--color-muted-text);
+}
