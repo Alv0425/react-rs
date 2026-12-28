@@ -1,0 +1,138 @@
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-canvas: #f6f5ef;
+  --color-surface: #fffefa;
+  --color-featured-surface: #e7ead9;
+  --color-text: #222820;
+  --color-muted-text: #596254;
+  --color-border: #d9ddd0;
+  --color-action: #344d31;
+  --color-on-action: #ffffff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #181d18;
+  --color-surface: #222922;
+  --color-featured-surface: #2c382a;
+  --color-text: #f3f5e8;
+  --color-muted-text: #b9c3b3;
+  --color-border: #424d40;
+  --color-action: #d4e99a;
+  --color-on-action: #1e2d19;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/Inter-VariableFont_opszwght.ttf');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./assets/fonts/PlayfairDisplay-VariableFont_wght.ttf');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  list-style: none;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul,
+p,
+h1,
+h2,
+h2,
+h4 {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+
+h1,
+h2 {
+  font-family: 'Playfair Display';
+  font-weight: 400;
+}
+
+p {
+  color: var(--text-grey);
+  padding: 6px;
+}
+
+b {
+  font-weight: bold;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-weight: 400;
+  min-height: 100vh;
+  font-size: 14px;
+  width: 100%;
+  font-family: Inter;
+}
+
+.app__wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 32px;
+  max-width: 960px;
+}
+
+aside {
+  position: sticky;
+  flex: 1;
+  height: fit-content;
+  top: 10px;
+  left: 0;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 600px) {
+  aside {
+    position: fixed;
+    bottom: 10px;
+    padding: 10px;
+    margin-top: auto;
+  }
+  .app__wrapper {
+    padding-bottom: 100px;
+  }
+}

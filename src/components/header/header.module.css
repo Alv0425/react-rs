@@ -1,0 +1,32 @@
+.header {
+  background-color: var(--color-surface);
+  padding: 16px;
+}
+
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.header__title {
+  font-family: 'Playfair Display';
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.header__controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+@media screen and (max-width: 470px) {
+  .header__controls {
+    margin-left: auto;
+  }
+}

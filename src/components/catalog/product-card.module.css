@@ -1,0 +1,75 @@
+.productCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: var(--color-border) 1px solid;
+}
+
+.productCard__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.productCard__title {
+  padding: 5px 10px;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.productCard__description {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: Inter;
+  color: var(--color-muted-text);
+}
+
+.productCard__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.productCard__price {
+  padding: 0;
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.productCard__addBtn {
+  display: flex;
+  padding: 10px 15px;
+  border-radius: 22px;
+  background-color: var(--color-featured-surface);
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-action);
+}
+
+.productCard__controls {
+  display: flex;
+  padding: 5px 7px;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  background-color: var(--color-featured-surface);
+  font-size: 11px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-action);
+}
+.productCard__quantityBtn {
+  background-color: transparent;
+  font-size: 11px;
+  font-family: Inter;
+  font-weight: 600;
+  color: var(--color-action);
+}
