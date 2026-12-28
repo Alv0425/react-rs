@@ -141,6 +141,9 @@
   .cart {
     min-width: auto;
   }
+  .cart__list {
+    max-height: 50vh;
+  }
 
   .cart.cart_open {
     .cart__closeBtn {

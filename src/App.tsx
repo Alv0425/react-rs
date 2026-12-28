@@ -3,7 +3,6 @@ import { Header } from './components/header/header';
 import './main.css';
 import { useMiniShopStore } from './store/store';
 import { Outlet } from 'react-router';
-import { Cart } from './components/cart/cart';
 
 /**
  * Placeholder starting point.
@@ -24,9 +23,6 @@ export function App() {
       <Header />
       <main>
         <Outlet />
-        <aside>
-          <Cart />
-        </aside>
       </main>
     </>
   );
