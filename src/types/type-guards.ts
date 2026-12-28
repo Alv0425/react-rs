@@ -50,7 +50,7 @@ export function isErrorResponse(value: unknown): value is IErrorResponse {
   return hasRequiredProps(value, { error: 'string' });
 }
 
-export function sanitizeCart(value: unknown) {
+export function sanitizeCart(value: unknown): CartDict {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return {} as CartDict;
   }
