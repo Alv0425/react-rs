@@ -5,7 +5,7 @@
   gap: 5px;
   border-radius: 10px;
   background-color: var(--color-featured-surface);
-  font-size: 11px;
+  font-size: 14px;
   font-family: Inter;
   font-weight: 600;
   color: var(--color-action);
@@ -13,7 +13,8 @@
 
 .quantityControls__button {
   background-color: transparent;
-  font-size: 11px;
+  padding: 5px;
+  font-size: 16x;
   font-family: Inter;
   font-weight: 600;
   color: var(--color-action);
