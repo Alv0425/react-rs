@@ -1,0 +1,22 @@
+.cartBadge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background-color: var(--color-canvas);
+  border: var(--color-border) 1px solid;
+  border-radius: 24px;
+  padding: 3px;
+  height: 32px;
+}
+.cartBadge__icon {
+  height: 100%;
+  stroke: var(--color-muted-text);
+  padding: 3px;
+}
+
+.cartBadge__info {
+  padding: 5px;
+  color: var(--color-muted-text);
+}

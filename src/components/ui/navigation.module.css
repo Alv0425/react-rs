@@ -1,0 +1,18 @@
+.header__navigation {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navLink_active,
+.navLink {
+  font-weight: 400;
+  letter-spacing: 2px;
+  padding: 5px;
+  color: var(--color-action);
+}
+
+.navLink_active {
+  font-weight: 700;
+}

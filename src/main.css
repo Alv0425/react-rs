@@ -94,6 +94,8 @@ body {
   width: 100%;
   background-color: var(--color-canvas);
   color: var(--color-text);
+  display: flex;
+  flex-direction: column;
 }
 
 main {

@@ -18,10 +18,13 @@
 
 .header__controls {
   display: flex;
-  gap: 10px;
+  gap: 5px;
+  align-items: center;
 }
 
 .header__themeToggler {
+  display: flex;
+  flex-shrink: 0;
   position: relative;
   background-color: var(--color-canvas);
   border: var(--color-border) 1px solid;

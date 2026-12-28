@@ -182,3 +182,19 @@
 - **Decision & justification:** Use the deployment subpath — “thinking it can be fixed in playwright config.”
 - **Concepts explained:** Playwright's `baseURL` is prepended to relative `page.goto()` paths.
 - **TODO:** Update the Playwright URLs to include `/react-rs/state-management/` and rerun E2E.
+
+## 2026-12-28 — Choose React Router data mode
+
+- **Did:** Recorded the routing library and mode; no implementation changes made.
+- **Options considered:** React Router, TanStack Router, or no router; weighed the navigation requirement, setup cost, familiarity, and fit with the rest of the stack. Reviewed `docs/router.md`.
+- **Decision & justification:** React Router in data mode — “because it simple to install and configure. I want use it in data-mode.”
+- **Concepts explained:** No implementation concepts discussed yet.
+- **TODO:** Sketch the shared layout, route pages, and About content before implementing routes.
+
+## 2026-12-28 — Sketch Catalog and About navigation
+
+- **Did:** Recorded the planned shared Header, Catalog-only Cart, and small About page; no implementation changes made.
+- **Options considered:** Keep the full Cart shared on both routes, show a compact cart indicator in shared UI, or keep cart UI page-specific; weighed how directly the cart can be observed while navigating and keeping About simple. Reviewed `docs/router.md`.
+- **Decision & justification:** Keep the Header shared, show an item-quantity badge there, keep the full Cart with Catalog, and give About a short app description plus a link back to Catalog — “i could add small badge with totals in header, so user will see that te number will persist across navigation.”
+- **Concepts explained:** No implementation concepts discussed yet.
+- **TODO:** Implement the data-mode routes, shared layout, About page, and header badge; then verify the cart count survives a route round trip.
