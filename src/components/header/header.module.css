@@ -6,8 +6,11 @@
 .header__container {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
   max-width: 900px;
   margin: 0 auto;
+  flex-wrap: wrap;
 }
 
 .header__title {
@@ -20,4 +23,10 @@
   display: flex;
   gap: 5px;
   align-items: center;
+}
+
+@media screen and (max-width: 470px) {
+  .header__controls {
+    margin-left: auto;
+  }
 }
